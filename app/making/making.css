@@ -1,0 +1,55 @@
+.making main { padding-block: 64px 96px; }
+.making h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.home .making-lead { margin-top: 16px; max-width: 560px; color: var(--muted); font-size: 18px; }
+.workflow { margin-top: 48px; padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.workflow-status { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; }
+.home .workflow-status h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; }
+.workflow-status > div { grid-column: 1; grid-row: 1; }
+.home .workflow-status p { grid-column: 1 / -1; min-height: 1.6em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.badge { grid-column: 2; grid-row: 1; padding: 4px 12px; border: 1px solid var(--field-line); border-radius: 8px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.badge.is-live { border-color: var(--gold); color: var(--gold); }
+
+.track { display: block; width: 100%; height: auto; margin-top: 40px; overflow: visible; }
+.track.upright { display: none; }
+.track text { fill: var(--muted); font: 400 18px/1 var(--font-body); }
+.track .return-label { font-size: 15px; }
+.rail { fill: none; stroke: var(--brass-2); stroke-width: 2; }
+.rail.passed { stroke: var(--brass-3); }
+.rail.return { stroke-dasharray: 3 6; }
+.return-tip { fill: none; stroke: var(--brass-2); stroke-width: 2; }
+.bowl { fill: var(--ink); stroke: var(--brass-2); stroke-width: 1.5; }
+.flame { fill: var(--brass-1); transform-origin: 0 14px; }
+.halo { fill: var(--gold); opacity: 0; }
+.passed .bowl { stroke: var(--brass-3); }
+.passed .flame { fill: var(--brass-3); }
+.current .bowl { stroke: var(--gold); }
+.current .flame { fill: var(--gold); }
+.current .halo { opacity: .12; }
+.track .current text { fill: var(--paper); font-weight: 500; }
+.spark { fill: var(--paper); }
+.sr-steps { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes flicker {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(.94, 1.08); }
+  55% { transform: scale(1.04, .95); }
+  80% { transform: scale(.97, 1.04); }
+}
+@keyframes breathe { 50% { opacity: .22; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  line.rail { stroke-dasharray: 1; animation: draw 600ms var(--ease) both; }
+  .rail, .bowl { transition: stroke 400ms var(--ease); }
+  .flame { transition: fill 400ms var(--ease); }
+  .current.burning .flame { animation: flicker 1.6s ease-in-out infinite; }
+  .current.burning .halo { animation: breathe 3.2s ease-in-out infinite; }
+}
+@media (max-width: 720px) {
+  .making main { padding-block: 40px 64px; }
+  .workflow { margin-top: 32px; padding: 20px; }
+  .home .workflow-status h2 { font-size: 21px; }
+  .home .workflow-status p { font-size: 15px; }
+  .track { display: none; }
+  .track.upright { display: block; max-width: 320px; margin: 24px auto 0; }
+}

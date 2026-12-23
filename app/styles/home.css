@@ -51,6 +51,7 @@
 .wheel { --hairline-plate: var(--ink); --hairline-hi: var(--gold); --hairline-edge: var(--brass-3); --hairline-mid: var(--brass-2); --hairline-lo: var(--brass-1); --hairline-stroke: 1.2; }
 
 .site-footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
 
 .player-media { display: block; width: auto; max-width: 100%; height: min(calc(100dvh - 232px), 680px); aspect-ratio: 9 / 16; margin: 12px auto; border: 0; border-radius: 8px; background: var(--ink); }
