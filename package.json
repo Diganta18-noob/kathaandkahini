@@ -11,12 +11,20 @@
     "build": "node scripts/run-framework.mjs build",
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "episodes:sync": "node scripts/sync-episodes.mjs",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.33",
+    "@astryxdesign/theme-neutral": "^0.7.33",
     "@base-ui/react": "^1.7.0",
+    "@fontsource/mukta": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
     "@hookform/resolvers": "^5.7.1",
+    "@lucasmarkes/hairline": "^0.5.1",
     "@shadcn/react": "^0.3.0",
+    "@stylexjs/stylex": "^0.19.2",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "^1.1.1",
@@ -40,6 +48,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.33",
     "@cloudflare/vite-plugin": "1.37.1",
     "@cloudflare/workers-types": "4.20260515.1",
     "@tailwindcss/postcss": "4.2.1",

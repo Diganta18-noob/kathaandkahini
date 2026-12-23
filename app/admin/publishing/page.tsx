@@ -1,6 +1,7 @@
 import { env } from '@/lib/runtime';
 import { notFound } from 'next/navigation';
 import { requireChatGPTUser } from '../../chatgpt-auth';
+import { StudioHeader } from '../studio-header';
 import PublishingDesk from './publishing-desk';
 
 export const dynamic = 'force-dynamic';
@@ -14,10 +15,7 @@ export default async function PublishingPage() {
   if (!env.ADMIN_EMAIL || user.email.toLowerCase() !== env.ADMIN_EMAIL.toLowerCase()) notFound();
 
   return <>
-    <header className="masthead">
-      <a className="brand" href="/"><img src="/assets/logo.svg" width="42" height="42" alt="" />Katha &amp; Kahini</a>
-      <nav><a href="/admin">Audience analytics</a></nav>
-    </header>
+    <StudioHeader><a href="/admin">Audience analytics</a><a href="/">Watch site</a></StudioHeader>
     <PublishingDesk />
   </>;
 }

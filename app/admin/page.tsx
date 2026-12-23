@@ -2,9 +2,10 @@ import { env, usesVercelAuth } from '@/lib/runtime';
 import { notFound } from 'next/navigation';
 import { getChatGPTUser, requireChatGPTUser } from '../chatgpt-auth';
 import { episodes } from '../episodes';
+import { StudioHeader } from './studio-header';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Studio analytics | Kotha & Kahini', robots: { index: false, follow: false } };
+export const metadata = { title: 'Studio analytics | Katha & Kahini', robots: { index: false, follow: false } };
 const DAY = 86_400_000;
 const ranges = [7, 30, 90];
 
@@ -54,10 +55,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   ].join('\n');
 
   return <>
-    <header className="masthead"><a className="brand" href="/"><img src="/assets/logo.svg" width="42" height="42" alt="" />Kotha &amp; Kahini</a><nav><a href="/admin/publishing">Publishing desk</a> · <a href="/">← Watch site</a></nav></header>
+    <StudioHeader><a href="/admin/publishing">Publishing desk</a><a href="/">Watch site</a></StudioHeader>
     <main className="studio">
       <div className="studio-head">
-        <div><p className="eyebrow">CREATOR STUDIO</p><h1>Audience analytics</h1><p>Playback activity on the Kotha &amp; Kahini website.</p></div>
+        <div><h1>Audience analytics</h1><p>Plays of the films hosted on this website. YouTube plays are counted in YouTube Studio.</p></div>
         <nav className="ranges" aria-label="Analytics date range">{ranges.map(range => <a key={range} href={`/admin?days=${range}`} aria-current={range === days ? 'page' : undefined}>{range} days</a>)}</nav>
       </div>
       {unavailable ? <p className="notice" role="status">Analytics are temporarily unavailable. Reload to try again.</p> : <>
@@ -77,7 +78,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           </> : <p className="notice">No plays recorded in this period. Playback activity will appear here as episodes are watched.</p>}
         </section>
         <section className="report" aria-labelledby="performance">
-          <div className="report-head"><h2 id="performance">Episode performance</h2><a className="outline" download={`kahini-${days}-days.csv`} href={'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)}>Export CSV ↓</a></div>
+          <div className="report-head"><h2 id="performance">Episode performance</h2><a className="quiet" download={`kahini-${days}-days.csv`} href={'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)}>Export CSV</a></div>
           <div className="table-scroll"><table>
             <thead><tr><th scope="col">Episode</th><th scope="col">Starts</th><th scope="col">Completed</th><th scope="col">Completion rate</th><th scope="col">Avg. milestone</th></tr></thead>
             <tbody>{rows.map(row => <tr key={row.id}><th scope="row">{row.title}</th><td>{row.starts}</td><td>{row.finishes}</td><td>{percent(row.finishes * 100, row.starts)}</td><td>{percent(row.totalProgress, row.starts)}</td></tr>)}</tbody>

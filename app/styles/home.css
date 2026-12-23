@@ -1,0 +1,95 @@
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.home h1, .home h2, .home p { margin: 0; }
+.home a { color: inherit; text-decoration: none; }
+
+.skip-link { position: absolute; top: -100px; left: 16px; z-index: 5; padding: 8px 16px; background: var(--gold); border-radius: 8px; }
+.home .skip-link { color: var(--ink); }
+.skip-link:focus { top: 12px; }
+
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+.wordmark { display: flex; align-items: center; gap: 8px; font: 400 24px/1 var(--font-display); white-space: nowrap; }
+.site-header nav { display: flex; gap: 32px; }
+.site-header nav a, .site-footer a { color: var(--muted); transition: color 160ms var(--ease); }
+.site-header nav a { padding-block: 12px; }
+.home .site-header nav a:hover, .home .site-footer a:hover { color: var(--paper); }
+
+.hero { position: relative; isolation: isolate; overflow: clip; border-bottom: 1px solid var(--line); }
+.hero .wrap { display: flex; align-items: center; min-height: min(680px, calc(100svh - 72px)); padding-block: 48px; }
+.hero-text { max-width: 560px; }
+.home .hero h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1.04; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
+.home .hero p { margin-top: 24px; color: var(--muted); font-size: 20px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-painting {
+  position: absolute; inset: 0 0 0 40%; z-index: -1;
+  background: url('/assets/battlefield.webp') 50% 78% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, var(--ink) 45%);
+}
+
+.library { padding-block: 80px; scroll-margin-top: 0; }
+.home .library h2, .home .festival h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+.library-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-block: 24px 32px; }
+.film-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; margin: 0; padding: 0; list-style: none; }
+.film-card { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: 12px; }
+.film-card img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; outline: 1px solid var(--line); outline-offset: -1px; filter: brightness(.9); transition: filter 160ms var(--ease); }
+.film-card:hover img, .film-card:focus-visible img { filter: none; outline-color: var(--gold); }
+.film-card:active img { filter: brightness(.8); }
+.film-number { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.film-title { display: block; font-size: 18px; line-height: 1.35; text-wrap: balance; }
+.library-more { display: flex; justify-content: center; margin-top: 48px; }
+
+.festival { background: var(--surface); border-block: 1px solid var(--line); padding-block: 64px; }
+.festival .wrap { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 480px); align-items: center; justify-content: center; gap: 64px; }
+.festival img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.home .festival p { margin-block: 16px 24px; color: var(--muted); font-size: 18px; }
+
+.follow { padding-block: 48px; overflow: clip; }
+.follow .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: center; gap: 32px; }
+.home .follow h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+.home .follow p { margin-block: 12px 24px; color: var(--muted); font-size: 18px; }
+.home .follow a { color: var(--paper); }
+.wheel { --hairline-plate: var(--ink); --hairline-hi: var(--gold); --hairline-edge: var(--brass-3); --hairline-mid: var(--brass-2); --hairline-lo: var(--brass-1); --hairline-stroke: 1.2; }
+
+.site-footer { border-top: 1px solid var(--line); padding-block: 24px; color: var(--muted); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+
+.player-media { display: block; width: auto; max-width: 100%; height: min(calc(100dvh - 232px), 680px); aspect-ratio: 9 / 16; margin: 12px auto; border: 0; border-radius: 8px; background: var(--ink); }
+.home .player-link { margin: 0 0 12px; text-align: center; }
+.player-link a { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.player-nav { padding-inline: 16px; display: flex; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 960px) {
+  .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px); }
+  .wide-only { display: none; }
+  .wordmark { font-size: 20px; }
+  .wordmark img { width: 28px; height: 28px; }
+  .site-header .wrap { height: 60px; }
+  .site-header nav { gap: 16px; font-size: 15px; }
+  .hero-painting { inset: 0 0 30%; background-position: 50% 80%; mask-image: linear-gradient(var(--ink) 45%, transparent); }
+  .hero .wrap { align-items: flex-end; min-height: min(640px, calc(100svh - 60px)); padding-block: 32px; }
+  .home .hero p { margin-top: 12px; font-size: 18px; }
+  .hero-actions { margin-top: 24px; }
+  .library { padding-block: 56px; }
+  .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .film-title { font-size: 16px; }
+  .festival { padding-block: 48px; }
+  .follow .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wheel { display: none; }
+  .festival .wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; }
+}
+@media (max-width: 380px) {
+  .site-header nav { gap: 12px; font-size: 14px; }
+  .wordmark { font-size: 17px; }
+}
+
+@media (max-height: 500px) {
+  .player-media { height: calc(100dvh - 48px); min-height: 260px; }
+}
+
+.legal { max-width: 720px; margin: 64px auto; padding-inline: 16px; font-size: 16px; line-height: 1.7; }
+.legal h1 { margin: 0 0 24px; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+.legal p { margin: 0 0 16px; }
+.legal a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }

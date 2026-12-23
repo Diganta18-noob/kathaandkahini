@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     case '/latest': {
       const episode = episodes[episodes.length - 1];
       text = `${episode.title}\n\n${episode.text}`;
-      url = new URL(`#${episode.id}`, site).href;
+      url = new URL(`?watch=${episode.id}`, site).href;
       break;
     }
     case '/watch':

@@ -28,7 +28,9 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font: 600 clamp(20px, 3vw, 28px)/1.1 Georgia, serif;
+  font: 400 clamp(20px, 3vw, 28px)/1.1 var(--font-display);
+  color: inherit;
+  text-decoration: none;
 }
 
 .brand img { flex: none; }
@@ -41,9 +43,9 @@
 }
 
 .content { width: 100%; max-width: 380px; margin-inline: auto; }
-.back { color: var(--gold); font-size: 14px; }
+.back { color: var(--gold); font-size: 14px; text-decoration: none; }
 .back:hover { text-decoration: underline; }
-.title { margin: 28px 0 10px; font-size: clamp(36px, 5vw, 60px); letter-spacing: -.045em; }
+.title { margin: 28px 0 10px; font-size: clamp(36px, 5vw, 60px); letter-spacing: -.02em; line-height: 1.1; }
 .description { margin: 0; color: var(--muted); }
 
 .form {
@@ -51,7 +53,7 @@
   gap: 10px;
   margin-top: 32px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .passwordField { position: relative; }
@@ -64,7 +66,7 @@
   border-radius: 8px;
   background: #17110e;
   color: var(--paper);
-  font: 400 16px/1.4 system-ui, sans-serif;
+  font: 400 16px/1.4 var(--font-body);
 }
 
 .password:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -75,12 +77,14 @@
   min-width: 62px;
   border: 0;
   background: transparent;
-  font-size: 14px;
+  color: inherit;
+  font: 400 14px/1.4 var(--font-body);
+  cursor: pointer;
 }
 .visibility:hover { background: #34241a; }
 .visibility:focus-visible { outline-offset: -2px; }
 .password[aria-invalid='true'] { border-color: #ffab98; }
-.error { margin: 0; color: #ffb9aa; }
+.error { margin: 0; color: var(--error); }
 
 .submit {
   display: flex;
@@ -93,7 +97,8 @@
   border-radius: 8px;
   background: var(--gold);
   color: #27170d;
-  font-weight: 750;
+  font: 500 16px/1.4 var(--font-body);
+  cursor: pointer;
 }
 
 .submit:hover { background: #ffdaaa; }

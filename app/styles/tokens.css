@@ -1,0 +1,32 @@
+:root {
+  color-scheme: dark;
+  --brass-1: #49382b;
+  --brass-2: #7a6049;
+  --brass-3: #a88a68;
+  --selected: #faecd61f;
+  --field-line: #faecd659;
+  --error: #ffb4a3;
+  --ink: #17110e;
+  --surface: #211813;
+  --line: #faecd61a;
+  --paper: #faecd6;
+  --muted: #d0b9a4;
+  --gold: #f1bd78;
+  --font-display: 'Tiro Devanagari Hindi', Georgia, serif;
+  --font-body: 'Mukta', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 16px/1.6 var(--font-body);
+  font-synthesis: none;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
