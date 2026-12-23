@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { usesVercelAuth } from "@/lib/runtime";
 import { startAdminSession } from "@/lib/admin-session";
+import { studioPath } from "../studio-path";
 import styles from "./sign-in.module.css";
 import PasswordField from "./password-field";
 
@@ -10,15 +11,11 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-function destination(returnTo: unknown) {
-  return returnTo === "/admin/publishing" ? returnTo : "/admin";
-}
-
 async function signIn(form: FormData) {
   "use server";
   if (!usesVercelAuth) notFound();
 
-  const returnTo = destination(form.get("returnTo"));
+  const returnTo = studioPath(form.get("returnTo"));
   const password = form.get("password");
   if (typeof password !== "string" || !(await startAdminSession(password))) {
     redirect(`/admin/sign-in?failed=1&returnTo=${encodeURIComponent(returnTo)}`);
@@ -47,7 +44,7 @@ export default async function SignIn({ searchParams }: {
             <h1 id="sign-in-title" className={styles.title}>Studio sign-in</h1>
             <p className={styles.description}>Access audience analytics and the publishing desk.</p>
             <form action={signIn} className={styles.form}>
-              <input type="hidden" name="returnTo" value={destination(returnTo)} />
+              <input type="hidden" name="returnTo" value={studioPath(returnTo)} />
               <label htmlFor="password">Admin password</label>
               <PasswordField invalid={failed === "1"} />
               {failed === "1" && <p id="sign-in-error" className={styles.error} role="alert">Couldn’t sign in. Check your password and try again.</p>}

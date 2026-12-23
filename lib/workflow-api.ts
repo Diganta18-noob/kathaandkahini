@@ -6,13 +6,13 @@ type Statement = {
   run(): Promise<unknown>;
   all<T>(): Promise<{ results: T[] }>;
 };
-type Database = { prepare(sql: string): Statement };
+export type Database = { prepare(sql: string): Statement };
 
-const empty = (status: number) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
+export const empty = (status: number) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
 
-const CLOCK = 5 * 60_000;
+export const CLOCK = 5 * 60_000;
 
-function signed(body: string, signature: string, publicKey: string) {
+export function signed(body: string, signature: string, publicKey: string) {
   const key = createPublicKey({ key: Buffer.from(publicKey, 'base64'), format: 'der', type: 'spki' });
   return verify(null, Buffer.from(body), key, Buffer.from(signature, 'base64'));
 }

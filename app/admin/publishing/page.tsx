@@ -15,7 +15,7 @@ export default async function PublishingPage() {
   if (!env.ADMIN_EMAIL || user.email.toLowerCase() !== env.ADMIN_EMAIL.toLowerCase()) notFound();
 
   return <>
-    <StudioHeader><a href="/admin">Audience analytics</a><a href="/">Watch site</a></StudioHeader>
+    <StudioHeader><a href="/admin">Audience analytics</a><a href="/admin/youtube">YouTube analysis</a><a href="/">Watch site</a></StudioHeader>
     <PublishingDesk />
   </>;
 }

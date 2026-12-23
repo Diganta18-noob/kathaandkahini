@@ -55,10 +55,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   ].join('\n');
 
   return <>
-    <StudioHeader><a href="/admin/publishing">Publishing desk</a><a href="/">Watch site</a></StudioHeader>
+    <StudioHeader><a href="/admin/youtube">YouTube analysis</a><a href="/admin/publishing">Publishing desk</a><a href="/">Watch site</a></StudioHeader>
     <main className="studio">
       <div className="studio-head">
-        <div><h1>Audience analytics</h1><p>Plays of the films hosted on this website. YouTube plays are counted in YouTube Studio.</p></div>
+        <div><h1>Audience analytics</h1><p>Plays of the films hosted on this website. YouTube plays are in the <a href="/admin/youtube"><u>YouTube analysis</u></a>.</p></div>
         <nav className="ranges" aria-label="Analytics date range">{ranges.map(range => <a key={range} href={`/admin?days=${range}`} aria-current={range === days ? 'page' : undefined}>{range} days</a>)}</nav>
       </div>
       {unavailable ? <p className="notice" role="status">Analytics are temporarily unavailable. Reload to try again.</p> : <>
