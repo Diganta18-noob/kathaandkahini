@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { parseCaption, parseTitle, parseCsv, selectPublished } from '../scripts/sync-episodes.mjs';
 
 test('title loses its series suffix and hashtag', () => {
@@ -50,4 +53,22 @@ test('a pending Instagram job does not hide an episode that is live on YouTube',
   const row = Pending => ({ Episode: 'Mahabharata-Episode-37', YouTube: 'https://www.youtube.com/watch?v=aaaaaaaaaaa', Pending });
   assert.equal(selectPublished([row('Instagram review')]).length, 1);
   assert.equal(selectPublished([row('Instagram review | YouTube uploading')]).length, 0);
+});
+
+test('a failed cover leaves the old covers in place', async () => {
+  const { replaceFolder } = await import('../scripts/sync-episodes.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'covers-'));
+  const target = join(root, 'covers');
+  mkdirSync(target);
+  writeFileSync(join(target, 'old.webp'), 'old');
+  await assert.rejects(replaceFolder(target, async folder => {
+    writeFileSync(join(folder, 'new.webp'), 'new');
+    throw new Error('unreadable image');
+  }));
+  assert.deepEqual(readdirSync(root), ['covers']);
+  assert.deepEqual(readdirSync(target), ['old.webp']);
+  await replaceFolder(target, async folder => writeFileSync(join(folder, 'new.webp'), 'new'));
+  assert.deepEqual(readdirSync(root), ['covers']);
+  assert.deepEqual(readdirSync(target), ['new.webp']);
+  rmSync(root, { recursive: true });
 });

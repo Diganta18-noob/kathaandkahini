@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Tab, TabList } from '@astryxdesign/core/TabList';
@@ -22,6 +22,14 @@ export function Library({ series, onSeries, onWatch }: {
     setShown(PAGE);
     setSwitched(true);
   }
+  const grid = useRef<HTMLUListElement>(null);
+  const firstNew = useRef<number>(null);
+  useEffect(() => {
+    // The last "Show more" removes the button, so its focus moves to the first card it revealed.
+    if (firstNew.current === null) return;
+    grid.current?.children[firstNew.current]?.querySelector('button')?.focus({ preventScroll: true });
+    firstNew.current = null;
+  }, [shown]);
   const list = order === 'newest' ? filmsIn(series).reverse() : filmsIn(series);
 
   return <section id="episodes" className="library" aria-labelledby="library-title"><div className="wrap">
@@ -37,12 +45,23 @@ export function Library({ series, onSeries, onWatch }: {
       </SegmentedControl>
     </div>
     <div id="episode-panel" role="tabpanel" aria-label={series === 'ramayana' ? 'Ramayana' : 'Mahabharata'}>
-      <Reveal><ul className={switched ? 'film-grid switched' : 'film-grid'} key={series + order}>
+      <Reveal><ul ref={grid} className={switched ? 'film-grid switched' : 'film-grid'} key={series + order}>
         {list.slice(0, shown).map(film => <li key={film.id}><FilmCard film={film} onWatch={onWatch} /></li>)}
       </ul></Reveal>
       {shown < list.length && <div className="library-more">
-        <Button size="lg" label="Show more" onClick={() => setShown(shown + PAGE)} />
+        <Button size="lg" label="Show more" onClick={() => {
+          if (shown + PAGE >= list.length) firstNew.current = shown;
+          setShown(shown + PAGE);
+        }} />
       </div>}
     </div>
+    <noscript><div className="all-films">
+      {(['mahabharata', 'ramayana', 'festival'] as const).map(name => <div key={name}>
+        <h3>{name === 'mahabharata' ? 'Mahabharata' : name === 'ramayana' ? 'Ramayana' : 'Festivals'}</h3>
+        <ol>{filmsIn(name).map(({ id, number, title, source }) => <li key={id} value={number}>
+          <a href={source.kind === 'site' ? source.src : `https://www.youtube.com/watch?v=${source.videoId}`}>{title}</a>
+        </li>)}</ol>
+      </div>)}
+    </div></noscript>
   </div></section>;
 }

@@ -1,6 +1,6 @@
 // Reads the project's publishing records and writes the website's episode list and covers.
 // It never writes outside this site. Usage: npm run episodes:sync [-- --check-links]
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,6 +65,21 @@ async function unavailable(videoId) {
   return response.ok ? null : response.status;
 }
 
+/** Fills a new folder first and swaps it in only when that worked, so a failure keeps the old files. */
+export async function replaceFolder(target, fill) {
+  const next = `${target}.new`;
+  rmSync(next, { recursive: true, force: true });
+  mkdirSync(next, { recursive: true });
+  try {
+    await fill(next);
+  } catch (error) {
+    rmSync(next, { recursive: true, force: true });
+    throw error;
+  }
+  rmSync(target, { recursive: true, force: true });
+  renameSync(next, target);
+}
+
 async function main() {
   const { default: sharp } = await import('sharp');
   const published = selectPublished(parseCsv(readFileSync(join(uploads, 'Publication-status.csv'), 'utf8')))
@@ -78,14 +93,13 @@ async function main() {
     }
   }
 
-  const covers = join(site, 'public', 'covers');
-  rmSync(covers, { recursive: true, force: true });
-  mkdirSync(covers, { recursive: true });
-  const save = (from, id) => sharp(from).resize({ width: 540 }).webp({ quality: 78 }).toFile(join(covers, `${id}.webp`));
-  for (const id of hosted) await save(join(site, 'public', 'assets', `${id}.jpg`), id);
-  for (const episode of published) await save(episode.coverFile, episode.id);
+  await replaceFolder(join(site, 'public', 'covers'), async folder => {
+    const save = (from, id) => sharp(from).resize({ width: 540 }).webp({ quality: 78 }).toFile(join(folder, `${id}.webp`));
+    for (const id of hosted) await save(join(site, 'public', 'assets', `${id}.jpg`), id);
+    for (const episode of published) await save(episode.coverFile, episode.id);
+  });
 
-  const entries = published.map(({ id, series, number, videoId, title, text }) => ({ id, series, number, videoId, title, text }));
+  const entries = published.map(({ id, series, number, videoId, title }) => ({ id, series, number, videoId, title }));
   writeFileSync(join(site, 'app', 'catalogue.generated.ts'),
     `// Written by scripts/sync-episodes.mjs. Do not edit.\nexport const published = ${JSON.stringify(entries, null, 2)} as const;\n`);
   console.log(`${entries.length} published episodes, ${hosted.length} hosted films`);

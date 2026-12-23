@@ -7,7 +7,6 @@ export type Film = {
   series: Series;
   number: number;
   title: string;
-  text: string;
   cover: string;
   source: { kind: 'site'; src: string } | { kind: 'youtube'; videoId: string };
 };
@@ -18,7 +17,6 @@ export const films: Film[] = [
     series: episode.id === 'chhath' ? 'festival' : 'mahabharata',
     number: Number(episode.number),
     title: episode.title,
-    text: episode.text,
     cover: `/covers/${episode.id}.webp`,
     source: { kind: 'site', src: `/assets/${episode.id}.mp4` },
   })),

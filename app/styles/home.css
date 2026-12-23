@@ -94,3 +94,8 @@
 .legal h1 { margin: 0 0 24px; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
 .legal p { margin: 0 0 16px; }
 .legal a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+
+.all-films { margin-top: 48px; }
+.all-films h3 { margin: 24px 0 8px; font-size: 24px; }
+.all-films ol { margin: 0; padding-inline-start: 32px; list-style: decimal; }
+.home .all-films a { display: inline-block; padding-block: 4px; text-decoration: underline; text-underline-offset: 4px; }

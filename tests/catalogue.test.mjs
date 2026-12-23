@@ -40,3 +40,7 @@ test('an unknown id finds nothing', () => {
   assert.equal(findFilm('nope'), undefined);
   assert.equal(findFilm(null), undefined);
 });
+
+test('films carry only what the page shows', () => {
+  for (const film of films) assert.ok(!('text' in film), film.id);
+});
