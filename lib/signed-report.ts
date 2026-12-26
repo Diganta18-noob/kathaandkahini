@@ -35,8 +35,12 @@ export function signedReportApi<T>(kind: Kind<T>, database: () => Database | und
 
 /** The latest report, or null before the first one arrives. Throws when the database cannot be reached. */
 export async function readSignedReport<T>(db: Database, table: Kind<T>['table']): Promise<T | null> {
-  const { results: tables } = await db.prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name='${table}'`).all();
-  if (!tables.length) return null;
-  const { results: [row] } = await db.prepare(`SELECT report FROM ${table}`).all<{ report: string }>();
-  return row ? JSON.parse(row.report) : null;
+  try {
+    const { results: [row] } = await db.prepare(`SELECT report FROM ${table}`).all<{ report: string }>();
+    return row ? JSON.parse(row.report) : null;
+  } catch (error) {
+    const { results: tables } = await db.prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name='${table}'`).all();
+    if (!tables.length) return null;
+    throw error;
+  }
 }
