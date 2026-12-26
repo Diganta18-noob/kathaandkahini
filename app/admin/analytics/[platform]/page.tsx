@@ -40,7 +40,7 @@ export default async function PlatformPage({ params }: { params: Promise<{ platf
       <div className="banner-art" aria-hidden="true">{best.slice(0, 3).map(row => <Thumb key={row.id} src={picture(row)} large />)}</div></section>
     <div className="grid">
       <Panel title="Views by day" note={days.length ? `Best day: ${day(days.reduce((a, b) => (b.values[platform] ?? 0) > (a.values[platform] ?? 0) ? b : a).key)}` : undefined} className="span-8 tall-chart">
-        {days.length ? <StackedBars columns={days} shown={[platform]} label={`${name} views by day`} dates /> : <p className="blank">{name} gives no past daily figures. This chart starts once two days have been saved here.</p>}</Panel>
+        {days.length ? <StackedBars columns={days} shown={[platform]} label={`${name} views by day`} dates /> : <p className="blank">{name} has not given daily figures yet.</p>}</Panel>
       <Panel title={`Last ${hours} hours`} note={`${moment(report.from * 1000)} to ${moment(report.at * 1000)}`} className="span-4">
         <table className="measures"><tbody>{facts.map(([label, value, how]) => <tr key={label}><th scope="row">{label}<small>{how}</small></th><td>{value}</td></tr>)}</tbody></table>
         {!window && <p className="foot">A dash means there is no earlier reading to compare with yet. It never means zero.</p>}</Panel>

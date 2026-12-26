@@ -82,7 +82,7 @@ export function LineChart({ series, label, prefix = '', legend = true }: { serie
 
 const VIEWS = { daily: 'Daily views', published: 'By publish date', total: 'Running total' } as const;
 const NOTES = {
-  daily: 'Views received each day. YouTube releases a day 2 to 3 days late. Facebook gives no past days, so it joins once two days are saved here.',
+  daily: 'Views received each day. YouTube releases a day 2 to 3 days late. Facebook and YouTube days follow Pacific time, so they start at about 1:30 pm IST.',
   published: 'Views so far, placed on the day each video was published. All three platforms have this.',
   total: 'All views on the channel at the last reading of each day.',
 };
