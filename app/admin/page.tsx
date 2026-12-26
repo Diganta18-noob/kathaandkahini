@@ -55,7 +55,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   ].join('\n');
 
   return <>
-    <StudioHeader><a href="/admin/youtube">YouTube analysis</a><a href="/admin/publishing">Publishing desk</a><a href="/">Watch site</a></StudioHeader>
+    <StudioHeader><a href="/admin/analytics">All platforms</a><a href="/admin/youtube">YouTube analysis</a><a href="/admin/publishing">Publishing desk</a><a href="/">Watch site</a></StudioHeader>
     <main className="studio">
       <div className="studio-head">
         <div><h1>Audience analytics</h1><p>Plays of the films hosted on this website. YouTube plays are in the <a href="/admin/youtube"><u>YouTube analysis</u></a>.</p></div>

@@ -18,7 +18,7 @@ function Ranking({ title, videos }: { title: string; videos: Video[] }) {
 export default async function YouTubeAnalysis({ searchParams }: { searchParams: Promise<{ series?: string }> }) {
   const { report, missing } = await loadReport('/admin/youtube');
   const asked = (await searchParams).series;
-  const header = <StudioHeader><a href="/admin">Audience analytics</a><a href="/admin/publishing">Publishing desk</a><a href="/">Watch site</a></StudioHeader>;
+  const header = <StudioHeader><a href="/admin/analytics">All platforms</a><a href="/admin">Audience analytics</a><a href="/admin/publishing">Publishing desk</a><a href="/">Watch site</a></StudioHeader>;
   if (!report) return <>{header}<main className="studio">
     <div className="studio-head"><h1>YouTube analysis</h1></div><p className="notice" role="status">{missing}</p>
   </main></>;

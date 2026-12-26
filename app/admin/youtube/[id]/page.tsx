@@ -23,7 +23,7 @@ function Moments({ title, verb, list }: { title: string; verb: string; list: Mom
 export default async function VideoAnalysis({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { report, missing } = await loadReport(`/admin/youtube/${id}`);
-  const header = <StudioHeader><a href="/admin/youtube">YouTube analysis</a><a href="/admin">Audience analytics</a><a href="/">Watch site</a></StudioHeader>;
+  const header = <StudioHeader><a href="/admin/youtube">YouTube analysis</a><a href="/admin/analytics">All platforms</a><a href="/admin">Audience analytics</a><a href="/">Watch site</a></StudioHeader>;
   if (!report) return <>{header}<main className="studio"><p className="notice" role="status">{missing}</p></main></>;
   const index = report.videos.findIndex(item => item.id === id);
   if (index < 0) notFound();
