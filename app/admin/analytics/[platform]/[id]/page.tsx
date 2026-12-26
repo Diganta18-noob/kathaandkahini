@@ -22,7 +22,7 @@ export default async function PostPage({ params }: { params: Promise<{ platform:
     ['Likes', count(row.likes)], ['Comments', count(row.comments)], ['Shares', count(row.shares)], ['Saves', count(row.saves)], ['Accounts reached', count(row.reach)],
     ['Like-to-audience ratio', times(row.like_to_audience)], ['Average watch', row.avg_seconds == null ? '–' : `${row.avg_seconds.toFixed(1)}s`],
     ['Average part watched', percent(row.avg_percent)], ['Left in first 3 seconds', row.skip_rate == null ? '–' : `${Math.round(row.skip_rate)}%`],
-    ['Views that became engaged views', percent(row.engaged)], ['Subscribers gained', count(row.gained)],
+    ['Views that became engaged views', percent(row.engaged)], [row.platform === 'youtube' ? 'Subscribers gained' : 'Followers gained', count(row.gained)],
   ];
 
   return <Shell page="/videos">

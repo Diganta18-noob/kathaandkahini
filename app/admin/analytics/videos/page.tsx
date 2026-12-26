@@ -35,7 +35,7 @@ export default async function Videos({ searchParams }: { searchParams: Promise<Q
           <td>{row.avg_seconds == null ? '–' : `${row.avg_seconds.toFixed(1)}s`}{row.avg_percent != null && <small>{percent(row.avg_percent)}</small>}</td>
         </tr>)}</tbody></table></div>
       {!rows.length && <p className="blank">No videos match these filters.</p>}
-      <p className="foot">Facebook does not share watch time with the current login.</p>
+      <p className="foot">The smaller figure under watch time is the average part of the video watched. Instagram does not give the length needed for it.</p>
     </Panel>
   </Shell>;
 }

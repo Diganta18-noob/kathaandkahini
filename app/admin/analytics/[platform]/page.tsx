@@ -15,7 +15,7 @@ export const metadata = { title: 'Platform report | Katha & Kahini', robots: { i
 const MISSING = {
   youtube: 'YouTube releases watch time and daily views 2 to 3 days late.',
   instagram: 'Instagram gives whole-day views only, so hours are measured here.',
-  facebook: 'Facebook hides watch time and reach until its login is renewed with the read_insights permission.',
+  facebook: 'Facebook gives watch time for each reel, but not how many people it reached.',
 };
 
 export default async function PlatformPage({ params }: { params: Promise<{ platform: string }> }) {
