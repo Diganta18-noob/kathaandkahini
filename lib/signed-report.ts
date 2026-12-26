@@ -1,7 +1,7 @@
 import { CLOCK, empty, signed, type Database } from './workflow-api.ts';
 
 const LIMIT = 1_500_000; // One D1 row holds 2 MB.
-type Kind<T> = { table: 'youtube_report' | 'platform_report'; valid: (data: T) => boolean; at: (data: T) => number; sent: (data: T) => number };
+type Kind<T> = { table: 'youtube_report' | 'platform_report' | 'live_views'; valid: (data: T) => boolean; at: (data: T) => number; sent: (data: T) => number };
 
 /** Receives a report signed by Oracle and keeps the newest one. There is no GET: only the signed-in studio pages read it. */
 export function signedReportApi<T>(kind: Kind<T>, database: () => Database | undefined, publicKey: string, now = Date.now) {

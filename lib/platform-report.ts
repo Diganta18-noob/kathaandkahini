@@ -3,7 +3,7 @@ import { readSignedReport, signedReportApi } from './signed-report.ts';
 import type { Database } from './workflow-api.ts';
 
 const HOSTS = ['www.youtube.com', 'www.instagram.com', 'www.facebook.com'];
-function safeLink(url: unknown) {
+export function safeLink(url: unknown) {
   try {
     const link = new URL(String(url));
     return link.protocol === 'https:' && HOSTS.includes(link.hostname);

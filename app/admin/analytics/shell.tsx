@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { ChartColumn, Clapperboard, Clock, ExternalLink, LayoutDashboard, Lightbulb, Scale, Send, TvMinimalPlay } from 'lucide-react';
+import { ChartColumn, Clapperboard, Clock, ExternalLink, LayoutDashboard, Lightbulb, Radio, Scale, Send, TvMinimalPlay } from 'lucide-react';
 import { ageOf, moment } from '../youtube/format';
 import { KEYS, PLATFORMS, type PlatformReport } from './format';
 
 const HOME = '/admin/analytics', LATE = 14 * 3_600_000; // A report comes every 12 hours.
-const PAGES = [['', 'Overview', LayoutDashboard], ['/audience', 'Audience timing', Clock], ['/compare', 'Compare', Scale], ['/advice', 'What to do', Lightbulb], ['/videos', 'Every video', Clapperboard]] as const;
+const PAGES = [['', 'Overview', LayoutDashboard], ['/live', 'Live views', Radio], ['/audience', 'Audience timing', Clock], ['/compare', 'Compare', Scale], ['/advice', 'What to do', Lightbulb], ['/videos', 'Every video', Clapperboard]] as const;
 const STUDIO = [['/admin/youtube', 'YouTube deep dive', TvMinimalPlay], ['/admin', 'Website plays', ChartColumn], ['/admin/publishing', 'Publishing desk', Send], ['/', 'Watch site', ExternalLink]] as const;
 
 export function Shell({ page, children }: { page?: string; children: ReactNode }) {

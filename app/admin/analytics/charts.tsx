@@ -27,11 +27,11 @@ function every(length: number, most: number) {
   return (i: number) => (length - 1 - i) % gap === 0;
 }
 
-export function StackedBars({ columns, shown = KEYS, label, unit = 'views', dates = false }: { columns: Column[]; shown?: PlatformKey[]; label: string; unit?: string; dates?: boolean }) {
+export function StackedBars({ columns, shown = KEYS, label, unit = 'views', dates = false, labels = dates ? 7 : 12 }: { columns: Column[]; shown?: PlatformKey[]; label: string; unit?: string; dates?: boolean; labels?: number }) {
   const [picked, setPicked] = useState<number>();
   const total = (column: Column) => shown.reduce((all, key) => all + Math.max(0, column.values[key] ?? 0), 0);
   const { top, ticks } = scale(Math.max(...columns.map(total), 1));
-  const marked = every(columns.length, dates ? 7 : 12), name = (text: string) => dates ? day(text) : text;
+  const marked = every(columns.length, labels), name = (text: string) => dates ? day(text) : text;
   const column = picked === undefined ? undefined : columns[picked];
   return <div className="chart" role="img" tabIndex={0} aria-label={`${label}. Use the left and right arrow keys to read each bar.`}
     onKeyDown={event => arrow(event, columns.length, setPicked)} onPointerLeave={() => setPicked(undefined)} onBlur={() => setPicked(undefined)}>
