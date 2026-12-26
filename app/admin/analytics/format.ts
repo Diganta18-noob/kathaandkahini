@@ -30,6 +30,7 @@ export type PlatformReport = {
   };
   daily: Partial<Record<PlatformKey, [day: string, views: number][]>>;
   totals: Partial<Record<PlatformKey, [day: string, views: number, followers: Num, videos: number][]>>;
+  hours?: Partial<Record<PlatformKey, [day: string, hour: number, views: number, likes: number, comments: number][]>>;
   weeks: Partial<Record<PlatformKey, [week: string, typical: number, n: number][]>>;
   analysis: Analysis | null;
   reports: { at: number; from: number; platforms: { platform: PlatformKey; ok: boolean; uploads: Num; window: Window | null }[] }[];
