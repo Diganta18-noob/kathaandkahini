@@ -12,10 +12,21 @@ export function safeLink(url: unknown) {
   }
 }
 
+/** Pictures come only from Meta's own picture servers. */
+function safeCover(url: unknown) {
+  if (url == null) return true;
+  try {
+    const link = new URL(String(url));
+    return link.protocol === 'https:' && ['.cdninstagram.com', '.fbcdn.net'].some(host => link.hostname.endsWith(host));
+  } catch {
+    return false;
+  }
+}
+
 function valid(data: PlatformReport) {
   return data?.kind === 'platform-report' && Number.isSafeInteger(data.at) && Number.isSafeInteger(data.from) && Number.isSafeInteger(data.sent)
     && Array.isArray(data.platforms) && data.platforms.every(item => item?.platform in PLATFORMS)
-    && Array.isArray(data.videos) && data.videos.every(video => video?.platform in PLATFORMS && /^[\w-]{1,40}$/.test(video.id) && safeLink(video.url))
+    && Array.isArray(data.videos) && data.videos.every(video => video?.platform in PLATFORMS && /^[\w-]{1,40}$/.test(video.id) && safeLink(video.url) && safeCover(video.cover))
     && Array.isArray(data.reports) && Array.isArray(data.recommendations) && [data.daily, data.totals, data.weeks, data.comparison].every(item => item && typeof item === 'object');
 }
 

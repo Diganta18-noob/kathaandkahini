@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { change, count } from '../../youtube/format';
 import { StackedBars } from '../charts';
 import { PLATFORMS, episodeName, nameOf, names } from '../format';
-import { Thumb } from '../parts';
+import { Thumb } from '../thumb';
 import { Legend, Panel } from '../shell';
 import { STOPPED, ago, clockTime, columnsOf, together, type LiveViews } from './live';
 
@@ -29,7 +29,7 @@ function Rolling({ value }: { value: number | null }) {
   return <>{count(shown)}</>;
 }
 
-export function LiveCounter({ first, started, shorts }: { first: LiveViews | null; started: number; shorts: Record<string, string> }) {
+export function LiveCounter({ first, started, shorts, covers }: { first: LiveViews | null; started: number; shorts: Record<string, string>; covers: Record<string, string> }) {
   const [data, setData] = useState(first), [now, setNow] = useState(started), [problem, setProblem] = useState<'offline' | 'signin'>();
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export function LiveCounter({ first, started, shorts }: { first: LiveViews | nul
         <p className="foot">Platforms refresh their own counts in steps, so views often arrive in jumps. Empty time was not measured.</p></Panel>
       <Panel title="Gaining now" note="Most new views in the last hour" className="span-5 wide">
         {data.rising.length ? <ol className="ranked">{data.rising.map(row => { const id = row.platform === 'youtube' ? row.id : shorts[episodeName(row) ?? ''];
-          return <li key={row.platform + row.id} data-platform={row.platform}><Thumb src={id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null} />
+          return <li key={row.platform + row.id} data-platform={row.platform}><Thumb src={[covers[row.platform + row.id], id && `https://i.ytimg.com/vi/${id}/hqdefault.jpg`].filter(link => !!link) as string[]} />
             <a href={row.url} target="_blank" rel="noreferrer"><span className="key">{nameOf(row)}</span><small>{PLATFORMS[row.platform]}, {count(row.views)} views in total</small></a>
             <b>{change(row.hour)}</b><i style={{ inlineSize: `${Math.max(0.5, row.hour / data.rising[0].hour * 100)}%` }} /></li>; })}</ol>
           : <p className="blank">No new views have been measured in the last hour.</p>}</Panel>

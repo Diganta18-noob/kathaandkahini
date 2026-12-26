@@ -3,23 +3,20 @@ import { capital, change, count } from '../youtube/format';
 import { KEYS, PLATFORMS, episodeName, nameOf, signedRate, type Platform, type PlatformKey, type PostRow } from './format';
 import { bySeries, byWeekday } from './insights';
 import { Panel } from './shell';
+import { Thumb } from './thumb';
 
 const ENOUGH = 5; // A weekday with fewer videos is shown but never shaded as good or bad.
 const STRENGTH: Record<string, number> = { weak: 1, medium: 2, strong: 3 };
 type Parts = { platform: PlatformKey; value: number | null }[];
 
-export type Pictures = (row: Pick<PostRow, 'platform' | 'id' | 'series' | 'episode'>) => string | null;
-/** Instagram and Facebook pictures expire, so an episode borrows the picture of its YouTube Short. */
+export type Pictures = (row: Pick<PostRow, 'platform' | 'id' | 'series' | 'episode' | 'cover'>) => string[];
+/** The reel's own cover first. Meta's links expire, so the picture of the same episode on YouTube stands behind it. */
 export function pictures(videos: PostRow[]): Pictures {
   const ids = new Map(videos.filter(row => row.platform === 'youtube' && episodeName(row)).map(row => [episodeName(row)!, row.id]));
   return row => {
     const id = row.platform === 'youtube' ? row.id : ids.get(episodeName(row) ?? '');
-    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+    return [row.cover, id && `https://i.ytimg.com/vi/${id}/hqdefault.jpg`].filter(link => typeof link === 'string' && link !== '') as string[];
   };
-}
-export function Thumb({ src, large }: { src: string | null; large?: boolean }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <span className={`thumb${large ? ' thumb-large' : ''}`}>{src && <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" />}</span>;
 }
 
 /** One thin bar split by platform. Only for figures that can be added together. */

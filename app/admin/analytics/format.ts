@@ -15,7 +15,7 @@ export type Platform = {
 export type PostRow = Rates & {
   platform: PlatformKey; id: string; title: string; series: string | null; episode: Num; published: number; duration: Num; url: string;
   views: Num; likes: Num; comments: Num; shares: Num; saves: Num; reach: Num; avg_seconds: Num; avg_percent: Num; skip_rate: Num;
-  engaged: Num; gained: Num; gain24: Num; trail: [day: string, views: number][];
+  engaged: Num; gained: Num; gain24: Num; trail: [day: string, views: number][]; cover?: string | null;
 };
 export type Advice = { title: string; why: string; action: string; evidence: string; n: number };
 export type Analysis = {

@@ -2,7 +2,8 @@ import { change, count, day, percent } from '../../youtube/format';
 import { KEYS, PLATFORMS, SORTS, episodeName, nameOf, pick, rate, type SortKey } from '../format';
 import { publishedDay } from '../insights';
 import { loadPlatforms } from '../load';
-import { Thumb, pictures } from '../parts';
+import { pictures } from '../parts';
+import { Thumb } from '../thumb';
 import { Head, Panel, Shell } from '../shell';
 
 export const dynamic = 'force-dynamic';

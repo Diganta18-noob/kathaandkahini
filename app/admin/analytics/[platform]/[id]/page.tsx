@@ -3,7 +3,8 @@ import { change, count, moment, percent } from '../../../youtube/format';
 import { PLATFORMS, episodeName, nameOf, rate, times } from '../../format';
 import { LineChart } from '../../charts';
 import { loadPlatforms } from '../../load';
-import { Thumb, pictures } from '../../parts';
+import { pictures } from '../../parts';
+import { Thumb } from '../../thumb';
 import { Panel, Shell } from '../../shell';
 
 export const dynamic = 'force-dynamic';

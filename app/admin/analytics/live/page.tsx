@@ -12,5 +12,6 @@ export default async function Live() {
   const { report } = await loadPlatforms('/admin/analytics/live'); // Checks the sign-in first.
   const first = await readLiveViews(env.DB!).catch(() => null);
   const shorts = Object.fromEntries((report?.videos ?? []).filter(row => row.platform === 'youtube' && episodeName(row)).map(row => [episodeName(row)!, row.id]));
-  return <Shell page="/live"><LiveCounter first={first} started={Math.floor(Date.now() / 1000)} shorts={shorts} /></Shell>;
+  const covers = Object.fromEntries((report?.videos ?? []).filter(row => row.cover).map(row => [row.platform + row.id, row.cover!]));
+  return <Shell page="/live"><LiveCounter first={first} started={Math.floor(Date.now() / 1000)} shorts={shorts} covers={covers} /></Shell>;
 }

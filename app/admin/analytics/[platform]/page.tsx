@@ -5,7 +5,8 @@ import { LineChart, StackedBars } from '../charts';
 import { KEYS, PLATFORMS, nameOf, rate, signedRate, times } from '../format';
 import { calendar, publishedDay, spread, top } from '../insights';
 import { loadPlatforms } from '../load';
-import { Evidence, Ranked, SeriesPanel, Thumb, WeekdayPanel, pictures } from '../parts';
+import { Evidence, Ranked, SeriesPanel, WeekdayPanel, pictures } from '../parts';
+import { Thumb } from '../thumb';
 import { Head, Panel, Shell } from '../shell';
 import { TimingCharts } from '../timing';
 

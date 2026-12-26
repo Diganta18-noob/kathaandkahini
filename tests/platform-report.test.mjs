@@ -28,7 +28,7 @@ function post(data, key = keys.privateKey) {
 test('a signed platform report is stored, and an older one does not replace it', async () => {
   const { db, api } = setup();
   assert.equal(await readPlatformReport(db), null);
-  assert.equal((await api.POST(post(report))).status, 204);
+  assert.equal((await api.POST(post({ ...report, videos: [{ ...video, cover: 'https://scontent-x.cdninstagram.com/a.jpg?b=1' }] }))).status, 204);
   await api.POST(post({ ...report, at: report.at - 60, videos: [] }));
   assert.equal((await readPlatformReport(db)).videos.length, 1);
   assert.deepEqual(Object.keys(api), ['POST'], 'it cannot be read through the public address');
@@ -39,7 +39,7 @@ test('unsigned, stale and unsafe platform reports are refused', async () => {
   assert.equal((await api.POST(post(report, generateKeyPairSync('ed25519').privateKey))).status, 403);
   assert.equal((await api.POST(post({ ...report, sent: report.sent - 301 }))).status, 403);
   for (const bad of [{ kind: 'youtube-report' }, { platforms: [{ platform: 'tiktok' }] }, { videos: [{ ...video, url: 'javascript:alert(1)' }] },
-    { videos: [{ ...video, url: 'https://evil.com/' }] }, { videos: [{ ...video, id: '../x' }] }, { weeks: null }]) {
+    { videos: [{ ...video, url: 'https://evil.com/' }] }, { videos: [{ ...video, id: '../x' }] }, { videos: [{ ...video, cover: 'https://evil.com/a.jpg' }] }, { weeks: null }]) {
     assert.equal((await api.POST(post({ ...report, ...bad }))).status, 400, JSON.stringify(bad));
   }
   assert.equal(await readPlatformReport(db), null);

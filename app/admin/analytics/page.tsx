@@ -4,7 +4,8 @@ import { Trend } from './charts';
 import { KEYS, PLATFORMS, nameOf, names, rate, type PlatformKey, type PlatformReport } from './format';
 import { byPublishDay, calendar, publishedDay, sum, top } from './insights';
 import { loadPlatforms } from './load';
-import { Donut, Evidence, Ranked, Tally, Thumb, pictures } from './parts';
+import { Donut, Evidence, Ranked, Tally, pictures } from './parts';
+import { Thumb } from './thumb';
 import { Head, Panel, Shell } from './shell';
 
 export const dynamic = 'force-dynamic';
@@ -38,7 +39,7 @@ export default async function Overview() {
       return <a key={item.platform} className="hero-card" data-platform={item.platform} href={`/admin/analytics/${item.platform}`}>
         <h2>{PLATFORMS[item.platform]}</h2><strong>{count(item.totals?.views)}</strong><p>views{item.periods?.day && `, ${change(item.periods.day.views)} in 24 hours`}</p>
         <dl><div><dt>{item.platform === 'youtube' ? 'Subscribers' : 'Followers'}</dt><dd>{count(item.followers)}</dd></div><div><dt>Videos</dt><dd>{count(item.videos)}</dd></div><div><dt>Typical video</dt><dd>{count(item.typical)}</dd></div></dl>
-        {best && picture(best) && <figure><Thumb src={picture(best)} large /><figcaption>Top: {nameOf(best)}</figcaption></figure>}</a>;
+        {best && picture(best).length > 0 && <figure><Thumb src={picture(best)} large /><figcaption>Top: {nameOf(best)}</figcaption></figure>}</a>;
     })}</div>
     <div className="tallies five">
       <Tally name="All views" value={count(views.total)} parts={views.parts} note={`${count(videos.length)} videos on 3 platforms`} />
