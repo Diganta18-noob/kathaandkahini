@@ -1,11 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Button } from '@astryxdesign/core/Button';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
-import { Selector } from '@astryxdesign/core/Selector';
+import { Panel } from '../analytics/shell';
 import copy from './copy.json';
-import styles from './publishing.module.css';
 
 const drive = 'https://drive.google.com/drive/u/0/folders/1xVfF3CtT7IMacJByOkhKGtAW_OSEQ4qn';
 const buffer = 'https://publish.buffer.com/';
@@ -79,52 +76,25 @@ export default function PublishingDesk() {
     }
   }
 
-  return <main className="studio">
-    <div className="studio-head">
-      <div>
-        <h1>Publishing desk</h1>
-        <p>Pick an episode, copy the platform caption, and schedule the finished video in Buffer.</p>
-      </div>
-      <div className={styles.actions}>
-        <Button variant="primary" label="Open Buffer" href={buffer} target="_blank" rel="noreferrer" />
-        <Button label="Open content in Drive" href={drive} target="_blank" rel="noreferrer" />
-      </div>
-    </div>
-    <div className={styles.grid}>
-      <section aria-label="Episodes" className={`panel ${styles.library}`}>
-        <h2>Content library</h2>
-        {entries.map(item => <button type="button" key={item.id} aria-pressed={selected === item.id}
-          onClick={() => { setSelected(item.id); setFeedback(''); }}>
-          <small>{item.series}</small><strong>{item.name}</strong>
-        </button>)}
-      </section>
-      <section aria-label="Publishing details" className="panel">
-        <p>{entry.series}</p>
-        <h2>{entry.name}</h2>
-        <p className={styles.filename}>{entry.file}</p>
-        <div className={styles.tabs}>
-          <SegmentedControl label="Platform" value={platform}
-            onChange={value => { setPlatform(value as typeof platform); setFeedback(''); }}>
-            {platforms.map(item => <SegmentedControlItem key={item} value={item} label={item} />)}
-          </SegmentedControl>
-        </div>
-        <div className={styles.status}>
-          <Selector label="Publishing checklist" options={statusOptions} isDisabled={!ready || saving}
-            value={statusOptions.includes(statuses[key]) ? statuses[key] : statusOptions[0]}
-            onChange={value => { if (value) void saveStatus(value); }} />
-        </div>
-        <p className={styles.hint}>Checklist changes sync between devices. Schedule and publish in Buffer.</p>
-        {fields.length ? fields.map(field => <div className={styles.copy} key={field.heading}>
-          <div><h3>{field.heading}</h3><Button size="sm" label="Copy" onClick={() => copyText(field.body)} /></div>
+  return <>
+    <div className="dash-head"><div><h1>Publishing desk</h1><p className="verdict">Pick an episode, copy the platform caption, and schedule the finished video in Buffer.</p></div>
+      <div className="desk-actions"><a className="act act-main" href={buffer} target="_blank" rel="noreferrer">Open Buffer</a><a className="act" href={drive} target="_blank" rel="noreferrer">Open content in Drive</a></div></div>
+    <div className="grid desk">
+      <Panel title="Content library" note={`${entries.length} episodes`} className="span-4"><div className="desk-list">{entries.map(item => <button type="button" key={item.id} aria-pressed={selected === item.id}
+        onClick={() => { setSelected(item.id); setFeedback(''); }}><small>{item.series}</small>{item.name}</button>)}</div></Panel>
+      <Panel title={entry.name} note={<>{entry.series}<br />{entry.file}</>} className="span-8" side={<div className="segments" role="group" aria-label="Platform">{platforms.map(item =>
+        <button key={item} type="button" aria-pressed={platform === item} onClick={() => { setPlatform(item); setFeedback(''); }}>{item}</button>)}</div>}>
+        <label className="desk-status"><span>Publishing checklist, {platform}</span><select disabled={!ready || saving} value={statusOptions.includes(statuses[key]) ? statuses[key] : statusOptions[0]}
+          onChange={event => void saveStatus(event.target.value)}>{statusOptions.map(option => <option key={option}>{option}</option>)}</select></label>
+        <p className="desk-note">Checklist changes sync between devices. Schedule and publish in Buffer.</p>
+        {fields.length ? fields.map(field => <div className="desk-copy" key={field.heading}>
+          <div><h3>{field.heading}</h3><button type="button" className="act" aria-label={`Copy ${field.heading}`} onClick={() => copyText(field.body)}>Copy</button></div>
           <textarea readOnly aria-label={field.heading} rows={Math.min(11, Math.max(2, field.body.split('\n').length + 1))} value={field.body} />
-        </div>) : <p>No saved caption for this platform.</p>}
-        {pinned && <div className={styles.copy}>
-          <div><h3>Pinned comment</h3><Button size="sm" label="Copy" onClick={() => copyText(pinned.body)} /></div>
-          <p>{pinned.body}</p>
-        </div>}
-        <p role="status" className={styles.hint}>{feedback}</p>
-      </section>
+        </div>) : <p className="blank">No saved caption for this platform.</p>}
+        {pinned && <div className="desk-copy">
+          <div><h3>Pinned comment</h3><button type="button" className="act" aria-label="Copy pinned comment" onClick={() => copyText(pinned.body)}>Copy</button></div>
+          <p>{pinned.body}</p></div>}
+        <p role="status" className="desk-note">{feedback}</p></Panel>
     </div>
-  </main>;
+  </>;
 }
-
