@@ -34,6 +34,10 @@ export async function startAdminSession(input: string) {
   return true;
 }
 
+export async function endAdminSession() {
+  (await cookies()).delete({ name: cookieName, path: "/" });
+}
+
 export async function getAdminSessionEmail() {
   const admin = settings();
   if (!admin) return null;

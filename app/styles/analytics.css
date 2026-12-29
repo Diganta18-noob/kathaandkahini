@@ -23,6 +23,9 @@
 .dash-side nav a:hover { background: var(--card); color: var(--text); }
 .dash-side nav a[aria-current] { background: var(--raised); color: var(--text); }
 .dash-side nav i { flex: none; width: 10px; height: 10px; margin-inline: 3px; border-radius: 3px; background: var(--platform); }
+.dash-out { margin-top: auto; }
+.dash-out button { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding-inline: 12px; border-radius: 8px; color: var(--soft); white-space: nowrap; }
+.dash-out button:hover { background: var(--card); color: var(--text); }
 .dash-side svg { flex: none; width: 16px; height: 16px; stroke-width: 1.5; }
 .dash-side a[aria-current] svg { color: var(--gold); }
 
@@ -362,6 +365,8 @@ a.hero-card:hover { background: color-mix(in srgb, var(--platform) 28%, var(--ca
   .dash-side nav { display: flex; flex: none; }
   .dash-side nav p, .dash-side nav svg { display: none; }
   .dash-side a { flex: none; }
+  .dash-out { position: sticky; inset-inline-end: -16px; margin-block: 0; margin-inline-start: auto; padding-inline: 8px 16px; background: var(--side); }
+  .dash-out svg { display: none; }
   .dash-main { padding: 20px 20px 48px; }
 }
 @media (max-width: 900px) {
@@ -374,6 +379,7 @@ a.hero-card:hover { background: color-mix(in srgb, var(--platform) 28%, var(--ca
   .advice, .findings { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+  .dash-brand { gap: 0; padding-inline: 0; font-size: 0; }
   .dash-main { padding-inline: 12px; }
   .dash-head { flex-direction: column; align-items: start; }
   .fresh { text-align: start; }

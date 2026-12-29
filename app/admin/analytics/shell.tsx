@@ -1,6 +1,6 @@
 import { Go } from '../go';
 import type { ReactNode } from 'react';
-import { ChartColumn, Clapperboard, Clock, ExternalLink, LayoutDashboard, Lightbulb, Radio, Scale, Send, TvMinimalPlay } from 'lucide-react';
+import { ChartColumn, Clapperboard, Clock, ExternalLink, LayoutDashboard, Lightbulb, LogOut, Radio, Scale, Send, TvMinimalPlay } from 'lucide-react';
 import { ageOf, moment } from '../youtube/format';
 import { KEYS, PLATFORMS, type PlatformReport } from './format';
 
@@ -17,6 +17,7 @@ export function Shell({ page, children }: { page?: string; children: ReactNode }
       <nav aria-label="Analytics">{PAGES.map(([path, name, Icon]) => <Go key={path} href={HOME + path} ready aria-current={current(path)}><Icon />{name}</Go>)}</nav>
       <nav aria-label="Platforms"><p>Platforms</p>{KEYS.map(key => <Go key={key} href={`${HOME}/${key}`} ready data-platform={key} aria-current={current(`/${key}`)}><i />{PLATFORMS[key]}</Go>)}</nav>
       <nav aria-label="Studio"><p>Studio</p>{STUDIO.map(([href, name, Icon]) => <Go key={href} href={href} ready aria-current={current(href)}><Icon />{name}</Go>)}</nav>
+      <form className="dash-out" action="/admin/sign-out" method="post"><button type="submit"><LogOut />Log out</button></form>
     </aside>
     <main className="dash-main">{children}</main>
   </div>;

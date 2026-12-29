@@ -12,3 +12,35 @@
   .film-grid.switched { --rise: 12px; animation: rise 200ms var(--ease); }
   .player[open] { --rise: 12px; animation: rise 240ms var(--ease); }
 }
+
+/* The studio. Everything plays once as a page opens and never delays a click. */
+@keyframes grow-up { from { transform: scaleY(0); } }
+@keyframes grow-across { from { transform: scaleX(0); } }
+@keyframes draw { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px); } }
+@keyframes sweep { from { stroke-dasharray: 0 100; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes signal { from { box-shadow: 0 0 0 0 #3fae6a80; } 60%, to { box-shadow: 0 0 0 8px #3fae6a00; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dash-main > * { --rise: 10px; animation: rise 320ms var(--ease) backwards; }
+  .dash-main > :nth-child(2) { animation-delay: 40ms; }
+  .dash-main > :nth-child(3) { animation-delay: 80ms; }
+  .dash-main > :nth-child(n + 4) { animation-delay: 120ms; }
+
+  .stack-row i, .hours-plot i { transform-origin: bottom; animation: grow-up 560ms var(--ease) backwards; transition: height 320ms var(--ease); }
+  :is(.ranked, .pairs, .shares) i, .split { transform-origin: left; animation: grow-across 640ms var(--ease) backwards; transition: inline-size 320ms var(--ease); }
+  :is(.plot-area, .retention-plot) > svg { animation: draw 800ms var(--ease) backwards; }
+  .donut circle { animation: sweep 800ms var(--ease) backwards; }
+  .plot-area > .dot { animation: appear 200ms 500ms backwards; }
+  .plot-area:hover > .dot, .chart:focus-visible .dot { animation: none; }
+  .tip { animation: appear 120ms var(--ease); }
+
+  .dash .tick { --rise: 6px; animation: rise 320ms var(--ease); }
+  .live-state[data-live=true]::before { animation: signal 2.4s ease-out infinite; }
+
+  .dash :is(a, button) { transition: color 120ms var(--ease), background-color 120ms var(--ease), transform 160ms var(--ease); }
+  a.hero-card:hover { transform: translateY(-3px); }
+  .dash :is(.act, .segments > *, .desk-list button, .dash-out button):active { transform: scale(.97); }
+  .hero-card .thumb img { transition: transform 320ms var(--ease); }
+  a.hero-card:hover .thumb img { transform: scale(1.05); }
+}

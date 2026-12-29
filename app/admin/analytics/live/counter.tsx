@@ -77,12 +77,12 @@ export function LiveCounter({ first, started, shorts, covers }: { first: LiveVie
 
     <section className="live-total"><div><h2>Total views</h2><strong><Rolling value={all.value} /></strong><p>{without(all.missing)}, {count(data.platforms.reduce((sum, item) => sum + (item.videos ?? 0), 0))} videos</p></div>
       <dl>{([['Last 5 minutes', five], ['Last hour', hour], [partDay ? `Today since ${clockTime(begun)}` : 'Today', today]] as const).map(([name, item]) =>
-        <div key={name}><dt>{name}</dt><dd>{change(item.value)}</dd><small>{without(item.missing)}</small></div>)}</dl></section>
+        <div key={name}><dt>{name}</dt><dd key={item.value} className="tick">{change(item.value)}</dd><small>{without(item.missing)}</small></div>)}</dl></section>
 
     <div className="heroes">{data.platforms.map(item => <section key={item.platform} className="hero-card hero-time" data-platform={item.platform}>
       <h2>{PLATFORMS[item.platform]}</h2><strong><Rolling value={item.views} /></strong>
       <p>{item.read_at ? `${item.ok ? 'Read' : 'Delayed. Last read'} ${ago(item.read_at, now)}` : 'Not read yet'}</p>
-      <dl>{([['5 minutes', item.five], ['1 hour', item.hour], ['Today', item.today]] as const).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{change(value)}</dd></div>)}</dl>
+      <dl>{([['5 minutes', item.five], ['1 hour', item.hour], ['Today', item.today]] as const).map(([name, value]) => <div key={name}><dt>{name}</dt><dd key={value} className="tick">{change(value)}</dd></div>)}</dl>
     </section>)}</div>
 
     <div className="grid">
