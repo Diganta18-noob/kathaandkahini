@@ -7,7 +7,8 @@ import { StackedBars } from '../charts';
 import { PLATFORMS, episodeName, nameOf, names } from '../format';
 import { Thumb } from '../thumb';
 import { Legend, Panel } from '../shell';
-import { STOPPED, ago, clockTime, columnsOf, together, type LiveViews } from './live';
+import { STOPPED, ago, clockTime, columnsOf, together, type LiveViews, type Rising } from './live';
+import { LiveMap } from './map';
 
 const POLL = 20_000;
 
@@ -68,12 +69,19 @@ export function LiveCounter({ first, started, shorts, covers }: { first: LiveVie
   const begun = Math.max(0, ...data.platforms.map(item => item.since ?? 0)), partDay = data.platforms.some(item => item.since && clockTime(item.since) !== '12:00 am');
   const without = (missing: typeof all.missing) => missing.length === data.platforms.length ? 'Still measuring' : missing.length ? `Without ${names(missing)}` : 'All three platforms';
 
+  const picture = (row: Rising) => {
+    const id = row.platform === 'youtube' ? row.id : shorts[episodeName(row) ?? ''];
+    return [covers[row.platform + row.id], id && `https://i.ytimg.com/vi/${id}/hqdefault.jpg`].filter(link => !!link) as string[];
+  };
+
   return <>
     <div className="dash-head"><div><h1>Live views</h1><p className="verdict">Real counts from all three platforms, read all day and night. The page updates by itself.</p></div>
       <p className="fresh"><span className="live-state" data-live={live}>{live ? 'Live' : late || problem ? 'Paused' : 'Partly delayed'}</span><small>Last reading {ago(data.at, now)}</small></p></div>
     {problem === 'signin' && <p className="alert" role="status">Your sign-in has ended. <Go href="/admin/sign-in?returnTo=/admin/analytics/live">Sign in again</Go> to continue.</p>}
     {problem === 'offline' && <p className="alert" role="status">This page cannot reach the website right now. It keeps trying, and the figures below are from {clockTime(data.at)}.</p>}
     {late && !problem && <p className="alert" role="status">The live counter has not reported since {clockTime(data.at)}. The figures below are from then.</p>}
+
+    <LiveMap data={data} stopped={late || problem !== undefined} picture={picture} />
 
     <section className="live-total"><div><h2>Total views</h2><strong><Rolling value={all.value} /></strong><p>{without(all.missing)}, {count(data.platforms.reduce((sum, item) => sum + (item.videos ?? 0), 0))} videos</p></div>
       <dl>{([['Last 5 minutes', five], ['Last hour', hour], [partDay ? `Today since ${clockTime(begun)}` : 'Today', today]] as const).map(([name, item]) =>
@@ -90,10 +98,9 @@ export function LiveCounter({ first, started, shorts, covers }: { first: LiveVie
         <StackedBars columns={columnsOf(data.buckets)} label="New views in each 5 minutes" unit="new views" labels={5} />
         <p className="foot">Platforms refresh their own counts in steps, so views often arrive in jumps. Empty time was not measured.</p></Panel>
       <Panel title="Gaining now" note="Most new views in the last hour" className="span-5 wide">
-        {data.rising.length ? <ol className="ranked">{data.rising.map(row => { const id = row.platform === 'youtube' ? row.id : shorts[episodeName(row) ?? ''];
-          return <li key={row.platform + row.id} data-platform={row.platform}><Thumb src={[covers[row.platform + row.id], id && `https://i.ytimg.com/vi/${id}/hqdefault.jpg`].filter(link => !!link) as string[]} />
+        {data.rising.length ? <ol className="ranked">{data.rising.map(row => <li key={row.platform + row.id} data-platform={row.platform}><Thumb src={picture(row)} />
             <a href={row.url} target="_blank" rel="noreferrer"><span className="key">{nameOf(row)}</span><small>{PLATFORMS[row.platform]}, {count(row.views)} views in total</small></a>
-            <b>{change(row.hour)}</b><i style={{ inlineSize: `${Math.max(0.5, row.hour / data.rising[0].hour * 100)}%` }} /></li>; })}</ol>
+            <b>{change(row.hour)}</b><i style={{ inlineSize: `${Math.max(0.5, row.hour / data.rising[0].hour * 100)}%` }} /></li>)}</ol>
           : <p className="blank">No new views have been measured in the last hour.</p>}</Panel>
     </div>
   </>;

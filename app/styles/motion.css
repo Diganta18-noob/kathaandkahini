@@ -19,6 +19,8 @@
 @keyframes draw { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px); } }
 @keyframes sweep { from { stroke-dasharray: 0 100; } }
 @keyframes appear { from { opacity: 0; } }
+@keyframes flow { from { stroke-dashoffset: var(--gap); } to { stroke-dashoffset: 0; } }
+@keyframes glow { from { opacity: 1; box-shadow: 0 0 0 0 var(--platform); } to { opacity: 0; box-shadow: 0 0 24px 4px transparent; } }
 @keyframes signal { from { box-shadow: 0 0 0 0 #3fae6a80; } 60%, to { box-shadow: 0 0 0 8px #3fae6a00; } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -34,6 +36,10 @@
   .plot-area > .dot { animation: appear 200ms 500ms backwards; }
   .plot-area:hover > .dot, .chart:focus-visible .dot { animation: none; }
   .tip { animation: appear 120ms var(--ease); }
+
+  .map-dots { animation: flow linear infinite; }
+  .map-glow { animation: glow 1.4s ease-out; }
+  .map-side li { transition: top 480ms var(--ease), left 480ms var(--ease); }
 
   .dash .tick { --rise: 6px; animation: rise 320ms var(--ease); }
   .live-state[data-live=true]::before { animation: signal 2.4s ease-out infinite; }

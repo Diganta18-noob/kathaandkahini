@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { liveViewsApi, readLiveViews } from '../lib/live-views.ts';
-import { ago, clockTime, columnsOf, together } from '../app/admin/analytics/live/live.ts';
+import { ago, busiest, clockTime, columnsOf, spacing, together } from '../app/admin/analytics/live/live.ts';
 import { studioPath } from '../app/admin/studio-path.ts';
 
 const keys = generateKeyPairSync('ed25519');
@@ -56,4 +56,12 @@ test('times read in India time', () => {
   assert.equal(clockTime(Date.UTC(2026, 11, 26, 18, 30) / 1000), '12:00 am');
   assert.deepEqual([ago(100, 130), ago(0, 150), ago(0, 7300)], ['less than a minute ago', '2 min ago', '2 hr ago']);
   assert.equal(studioPath('/admin/analytics/live'), '/admin/analytics/live');
+});
+
+test('dots on the map stand closer when more views arrive, and only for real gains', () => {
+  assert.equal(busiest(live), 3, 'the busiest 5 minutes of the last 2 hours sets the scale');
+  assert.equal(spacing(3, 3), 14);
+  assert.ok(spacing(1, 3) > spacing(2, 3));
+  assert.equal(spacing(9, 3), 14, 'never closer than the limit');
+  for (const none of [null, 0, -2]) assert.equal(spacing(none, 3), null);
 });

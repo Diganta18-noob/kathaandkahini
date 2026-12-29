@@ -14,6 +14,13 @@ export function together(platforms: LivePlatform[], field: 'views' | 'five' | 'h
   return { value: known.length ? known.reduce((all, item) => all + item[field]!, 0) : null, missing: platforms.filter(item => item[field] === null).map(item => item.platform) };
 }
 
+/** The most views one platform gained in any 5 minutes shown, so a quiet time looks quiet. */
+export const busiest = (data: LiveViews) =>
+  Math.max(1, ...data.platforms.map(item => item.five ?? 0), ...data.buckets.flatMap(([, ...gains]) => gains.map(gain => gain ?? 0)));
+
+/** Pixels between two dots on the map: 14 at the busiest, 90 for a trickle, none without new views. */
+export const spacing = (views: Num, most: number) => views === null || views <= 0 ? null : Math.round(90 - 76 * Math.sqrt(Math.min(1, views / most)));
+
 export const clockTime = (seconds: number) =>
   new Date(seconds * 1000).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
 

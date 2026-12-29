@@ -343,6 +343,32 @@ a.hero-card:hover { background: color-mix(in srgb, var(--platform) 28%, var(--ca
 .live-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .live-state[data-live=true]::before { background: #3fae6a; }
 
+.live-map { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(80px, 1fr) 144px minmax(80px, 1fr) minmax(220px, 1.2fr); height: 300px; }
+.map-box { background: radial-gradient(circle at 48% 58%, #f1bd781a, transparent 44%), radial-gradient(#ededed12 1px, transparent 1px) 0 0 / 24px 24px, var(--card); }
+.map-side { position: relative; }
+.map-side li { position: absolute; inset-inline: 0; top: calc(var(--lane) * 100% / 3); display: grid; align-items: center; height: calc(100% / 3); }
+.map-side a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--platform) 40%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--platform) 16%, var(--card)); }
+.map-side a:hover { background: color-mix(in srgb, var(--platform) 26%, var(--card)); }
+.map-side b { grid-column: 2; grid-row: 1 / span 2; font-size: 22px; font-weight: 500; line-height: 28px; font-variant-numeric: tabular-nums; }
+.map-side small { grid-column: 1; color: #d2d2d6; }
+.map-films a { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 8px 16px 8px 8px; }
+.map-films .thumb { grid-row: 1 / span 2; }
+.map-films b { grid-column: 3; }
+.map-films :is(.map-name, small) { grid-column: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-films .map-name { align-self: end; }
+.map-films small { align-self: start; }
+.map-glow { position: absolute; inset: -1px; border: 1px solid var(--platform); border-radius: 12px; opacity: 0; pointer-events: none; }
+.map-wires { width: 100%; height: 100%; }
+.map-wires path { fill: none; stroke: var(--platform); vector-effect: non-scaling-stroke; }
+.map-line { stroke-width: 1.5; opacity: .4; }
+.map-dots { stroke-width: 6; stroke-linecap: round; }
+[data-stopped] > .map-line { stroke: var(--quiet); stroke-dasharray: 5 6; }
+.map-upright { display: none; }
+.map-hub { display: grid; place-self: center; place-content: center; justify-items: center; width: 100%; aspect-ratio: 1; border: 1px solid #f1bd7873; border-radius: 28px; background: color-mix(in srgb, var(--gold) 10%, var(--card)); }
+.map-hub b { margin-top: 4px; font-size: 26px; font-weight: 500; line-height: 32px; font-variant-numeric: tabular-nums; }
+.map-hub small { color: var(--soft); }
+.map-hub[data-stopped] { border-color: var(--hair); background: var(--raised); }
+
 @media (max-width: 1480px) {
   .hero-card { padding: 16px 20px; }
   .hero-card { column-gap: 12px; }
@@ -368,6 +394,7 @@ a.hero-card:hover { background: color-mix(in srgb, var(--platform) 28%, var(--ca
   .dash-out { position: sticky; inset-inline-end: -16px; margin-block: 0; margin-inline-start: auto; padding-inline: 8px 16px; background: var(--side); }
   .dash-out svg { display: none; }
   .dash-main { padding: 20px 20px 48px; }
+  .live-map { grid-template-columns: 170px minmax(40px, 1fr) 128px minmax(40px, 1fr) 270px; }
 }
 @media (max-width: 900px) {
   .heroes { grid-template-columns: minmax(0, 1fr); }
@@ -377,6 +404,18 @@ a.hero-card:hover { background: color-mix(in srgb, var(--platform) 28%, var(--ca
   .donut { flex-direction: row; align-items: center; }
   .donut > div { width: 180px; margin: 0; flex: none; }
   .advice, .findings { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .live-map { grid-template-columns: minmax(0, 1fr); grid-template-rows: 88px 72px 120px 72px 168px; height: auto; }
+  .map-level { display: none; }
+  .map-upright { display: block; }
+  .map-hub { width: 120px; }
+  .map-side li { inset: 0 auto 0 calc(var(--lane) * 100% / 3); align-items: stretch; width: calc(100% / 3); height: auto; padding-inline: 4px; }
+  .map-side a, .map-films a { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 8px 4px; text-align: center; }
+  .map-side :is(b, small, .map-name, .thumb) { grid-column: 1; grid-row: auto; max-width: 100%; }
+  .map-side b { font-size: 18px; line-height: 24px; }
+  .map-side :is(small, .key, .map-name) { font-size: 11px; line-height: 16px; }
+  .live-map .map-films small { white-space: normal; }
 }
 @media (max-width: 640px) {
   .dash-brand { gap: 0; padding-inline: 0; font-size: 0; }
