@@ -1,3 +1,4 @@
+import { Go } from '../go';
 import type { CSSProperties, ReactNode } from 'react';
 import { capital, change, count } from '../youtube/format';
 import { KEYS, PLATFORMS, episodeName, nameOf, signedRate, type Platform, type PlatformKey, type PostRow } from './format';
@@ -36,7 +37,7 @@ export function Donut({ parts, total }: { parts: Parts; total: number }) {
 export function Ranked({ rows, field, picture }: { rows: PostRow[]; field: 'views' | 'gain24'; picture: Pictures }) {
   const most = rows[0]?.[field] ?? 1;
   return <ol className="ranked">{rows.map(row => <li key={row.platform + row.id} data-platform={row.platform}><Thumb src={picture(row)} />
-    <a href={`/admin/analytics/${row.platform}/${row.id}`}><span className="key">{nameOf(row)}</span><small>{episodeName(row) ? row.title : PLATFORMS[row.platform]}</small></a>
+    <Go href={`/admin/analytics/${row.platform}/${row.id}`}><span className="key">{nameOf(row)}</span><small>{episodeName(row) ? row.title : PLATFORMS[row.platform]}</small></Go>
     <b>{field === 'views' ? count(row.views) : change(row.gain24)}</b><i style={{ inlineSize: `${Math.max(0.5, row[field]! / most * 100)}%` }} /></li>)}</ol>;
 }
 export const Evidence = ({ level, note }: { level: string; note?: string }) => <span className="evidence" data-level={STRENGTH[level] ?? 1}><i /><i /><i />{capital(level)} evidence{note && `, ${note}`}</span>;

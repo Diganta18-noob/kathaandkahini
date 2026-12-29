@@ -1,16 +1,23 @@
-import { revalidateTag, unstable_cache } from 'next/cache';
-import type { Database } from './workflow-api.ts';
+import { getCache } from '@vercel/functions';
+import { after } from 'next/server';
+import { keeper } from './kept.ts';
+import { readLiveViews } from './live-views.ts';
+import { readPlatformReport } from './platform-report.ts';
+import { env } from './runtime.ts';
+import { readWorkflow } from './workflow-api.ts';
+import { readReport } from './youtube-report.ts';
 
-type Table = 'youtube_report' | 'platform_report' | 'live_views';
-const SAFETY = 300; // Seconds. A new report replaces the copy at once. This only covers a missed signal.
+/** Vercel's store in the same region as the pages. Private pages check the sign-in before they read from it. */
+export const keep = keeper(() => getCache({ namespace: 'kahini' }), task => after(task));
 
-/** Keeps the newest report beside the website, so a page does not wait for the database. Callers check the sign-in first. Failures are never kept. */
-export const kept = <T>(table: Table, read: (db: Database) => Promise<T>, database: () => Database | undefined) =>
-  unstable_cache(() => read(database()!), ['report', table], { tags: [table], revalidate: SAFETY });
+export const youtubeReport = keep('youtube_report', () => readReport(env.DB!));
+export const platformReport = keep('platform_report', () => readPlatformReport(env.DB!));
+export const liveViews = keep('live_views', () => readLiveViews(env.DB!));
+export const workflow = keep('workflow_status', () => readWorkflow(env.DB!));
 
-/** Drops the kept copy as soon as Oracle's signed report is stored. */
-export const renewing = (table: Table, post: (request: Request) => Promise<Response>) => async (request: Request) => {
+/** Puts Oracle's new report in place right after it is stored, so the next visitor does not wait for the database. */
+export const renewing = (copy: { renew(): Promise<void> }, post: (request: Request) => Promise<Response>) => async (request: Request) => {
   const response = await post(request);
-  if (response.status === 204) revalidateTag(table, { expire: 0 });
+  if (response.status === 204) after(copy.renew);
   return response;
 };

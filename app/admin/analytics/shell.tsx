@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Go } from '../go';
 import type { ReactNode } from 'react';
 import { ChartColumn, Clapperboard, Clock, ExternalLink, LayoutDashboard, Lightbulb, Radio, Scale, Send, TvMinimalPlay } from 'lucide-react';
 import { ageOf, moment } from '../youtube/format';
@@ -13,10 +13,10 @@ export function Shell({ page, children }: { page?: string; children: ReactNode }
   return <div className="dash">
     <aside className="dash-side">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <a className="dash-brand" href={HOME}><img src="/assets/logo.svg" alt="" width="32" height="32" />Katha &amp; Kahini</a>
-      <nav aria-label="Analytics">{PAGES.map(([path, name, Icon]) => <Link key={path} href={HOME + path} prefetch={false} aria-current={current(path)}><Icon />{name}</Link>)}</nav>
-      <nav aria-label="Platforms"><p>Platforms</p>{KEYS.map(key => <Link key={key} href={`${HOME}/${key}`} prefetch={false} data-platform={key} aria-current={current(`/${key}`)}><i />{PLATFORMS[key]}</Link>)}</nav>
-      <nav aria-label="Studio"><p>Studio</p>{STUDIO.map(([href, name, Icon]) => <a key={href} href={href} aria-current={current(href)}><Icon />{name}</a>)}</nav>
+      <Go className="dash-brand" href={HOME}><img src="/assets/logo.svg" alt="" width="32" height="32" />Katha &amp; Kahini</Go>
+      <nav aria-label="Analytics">{PAGES.map(([path, name, Icon]) => <Go key={path} href={HOME + path} ready aria-current={current(path)}><Icon />{name}</Go>)}</nav>
+      <nav aria-label="Platforms"><p>Platforms</p>{KEYS.map(key => <Go key={key} href={`${HOME}/${key}`} ready data-platform={key} aria-current={current(`/${key}`)}><i />{PLATFORMS[key]}</Go>)}</nav>
+      <nav aria-label="Studio"><p>Studio</p>{STUDIO.map(([href, name, Icon]) => <Go key={href} href={href} ready aria-current={current(href)}><Icon />{name}</Go>)}</nav>
     </aside>
     <main className="dash-main">{children}</main>
   </div>;

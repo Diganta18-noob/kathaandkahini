@@ -1,3 +1,4 @@
+import { Go } from '../go';
 import type { ReactNode } from 'react';
 import { StackedBars } from '../analytics/charts';
 import { calendar, publishedDay } from '../analytics/insights';
@@ -18,7 +19,7 @@ const titleOf = (video: Video) => video.title.split(' | ')[0];
 function VideoList({ videos, value, text }: { videos: Video[]; value: (video: Video) => number; text: (video: Video) => string }) {
   const most = Math.max(...videos.map(value), 1);
   return <ol className="ranked">{videos.map(video => <li key={video.id} data-platform="youtube"><Thumb src={cover(video)} />
-    <a href={`${PAGE}/${video.id}`}><span className="key">{video.label}</span><small>{titleOf(video)}</small></a>
+    <Go href={`${PAGE}/${video.id}`}><span className="key">{video.label}</span><small>{titleOf(video)}</small></Go>
     <b>{text(video)}</b><i style={{ inlineSize: `${Math.max(0.5, value(video) / most * 100)}%` }} /></li>)}</ol>;
 }
 
@@ -62,7 +63,7 @@ export default async function YouTubeAnalysis({ searchParams }: { searchParams: 
         {columns.length ? <><StackedBars columns={columns} shown={['youtube']} label="YouTube views by day" dates />
           <p className="foot">{lastDay && lastDay.day < publishedDay(report.at) && `Days after ${day(lastDay.day)} are empty because YouTube has not released them yet. `}Days follow Pacific time, so they start at about 1:30 pm IST.</p></>
           : <p className="blank">YouTube has not given daily figures yet.</p>}</Panel>
-      {focus && <Panel title={`Fix next: ${focus.label}`} note={titleOf(focus)} className="span-4 wide" side={<a className="more" href={`${PAGE}/${focus.id}`}>Full report</a>}>
+      {focus && <Panel title={`Fix next: ${focus.label}`} note={titleOf(focus)} className="span-4 wide" side={<Go className="more" href={`${PAGE}/${focus.id}`}>Full report</Go>}>
         <div className="fix"><Thumb src={cover(focus)} large /><div><h3>{focus.verdict.problem}</h3><p>{evidenceOf(focus.verdict.evidence)}</p></div></div>
         <p className="fix-try"><strong>Try this</strong>{focus.verdict.change}</p>
         {focus.verdict.confidence !== 'none' && <p className="foot">{capital(focus.verdict.confidence)} confidence. Where viewers leave is measured. The reason is a likely explanation.</p>}</Panel>}
@@ -77,11 +78,11 @@ export default async function YouTubeAnalysis({ searchParams }: { searchParams: 
       <ul className="signals across">{findings.map(finding => <PatternItem key={finding.topic} finding={finding} />)}</ul></Panel>}
 
     <div id="videos"><Panel title="Every video" note={`${count(rows.length)} ${rows.length === 1 ? 'video' : 'videos'}, newest first`} side={<nav className="segments" aria-label="Series">{filters.map(([key, name]) =>
-      <a key={name} href={`${PAGE}${key ? `?series=${key}` : ''}#videos`} aria-current={key === series ? 'page' : undefined}>{name}</a>)}</nav>}>
+      <Go key={name} href={`${PAGE}${key ? `?series=${key}` : ''}#videos`} aria-current={key === series ? 'page' : undefined}>{name}</Go>)}</nav>}>
       <div className="scroll tall" tabIndex={0} role="region" aria-label="Every video"><table className="posts">
         <thead><tr><th scope="col">Video</th><th scope="col">Views</th><th scope="col">24 hours</th><th scope="col">Watched</th><th scope="col">Stayed</th><th scope="col">Biggest problem</th></tr></thead>
         <tbody>{rows.map(video => <tr key={video.id} data-platform="youtube">
-          <th scope="row"><Thumb src={cover(video)} /><a href={`${PAGE}/${video.id}`}><span className="key">{video.label}</span><small>{titleOf(video)}</small></a></th>
+          <th scope="row"><Thumb src={cover(video)} /><Go href={`${PAGE}/${video.id}`}><span className="key">{video.label}</span><small>{titleOf(video)}</small></Go></th>
           <td>{count(video.live.views)}</td><td>{change(video.gain24)}</td><td>{watched(video)}</td><td>{percent(video.stay)}</td><td>{video.verdict.problem}</td>
         </tr>)}</tbody></table></div>
       {!rows.length && <p className="blank">No videos in this series yet.</p>}

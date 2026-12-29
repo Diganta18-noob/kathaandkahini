@@ -1,3 +1,4 @@
+import { Go } from '../go';
 import { change, count } from '../youtube/format';
 import { span, timings } from './audience';
 import { Trend } from './charts';
@@ -36,10 +37,10 @@ export default async function Overview() {
     <Head title="Overview" report={report}><Verdict report={report} /></Head>
     <div className="heroes">{report.platforms.map(item => {
       const best = top(videos.filter(row => row.platform === item.platform), 'views', 1)[0];
-      return <a key={item.platform} className="hero-card" data-platform={item.platform} href={`/admin/analytics/${item.platform}`}>
+      return <Go key={item.platform} className="hero-card" data-platform={item.platform} href={`/admin/analytics/${item.platform}`}>
         <h2>{PLATFORMS[item.platform]}</h2><strong>{count(item.totals?.views)}</strong><p>views{item.periods?.day && `, ${change(item.periods.day.views)} in 24 hours`}</p>
         <dl><div><dt>{item.platform === 'youtube' ? 'Subscribers' : 'Followers'}</dt><dd>{count(item.followers)}</dd></div><div><dt>Videos</dt><dd>{count(item.videos)}</dd></div><div><dt>Typical video</dt><dd>{count(item.typical)}</dd></div></dl>
-        {best && picture(best).length > 0 && <figure><Thumb src={picture(best)} large /><figcaption>Top: {nameOf(best)}</figcaption></figure>}</a>;
+        {best && picture(best).length > 0 && <figure><Thumb src={picture(best)} large /><figcaption>Top: {nameOf(best)}</figcaption></figure>}</Go>;
     })}</div>
     <div className="tallies five">
       <Tally name="All views" value={count(views.total)} parts={views.parts} note={`${count(videos.length)} videos on 3 platforms`} />
@@ -52,13 +53,13 @@ export default async function Overview() {
       <Trend daily={calendar(report.daily, today)} published={calendar(byPublishDay(videos), today)}
         totals={KEYS.map(key => ({ platform: key, points: (report.totals[key] ?? []).map(([date, value]): [string, number] => [date, value]) })).filter(item => item.points.length > 0)} />
       <Panel title="Share of views" note="Where all views so far came from" className="span-4">{views.total ? <Donut parts={views.parts} total={views.total} /> : <p className="blank">No views have been read yet.</p>}</Panel>
-      <Panel title="Gaining now" note={`Views in the last 24 hours. ${gained.known.length ? only(gained.known, gained.missing) : 'Needs a day of readings'}`} className="span-4" side={<a className="more" href="/admin/analytics/videos?sort=gain24">See all</a>}>
+      <Panel title="Gaining now" note={`Views in the last 24 hours. ${gained.known.length ? only(gained.known, gained.missing) : 'Needs a day of readings'}`} className="span-4" side={<Go className="more" href="/admin/analytics/videos?sort=gain24">See all</Go>}>
         {gained.known.length ? <Ranked rows={top(videos, 'gain24', 5)} field="gain24" picture={picture} /> : <p className="blank">This list needs a day of readings.</p>}</Panel>
-      <Panel title="When people watch" note="Busiest three hours, India time" className="span-4" side={<a className="more" href="/admin/analytics/audience">Full report</a>}>
+      <Panel title="When people watch" note="Busiest three hours, India time" className="span-4" side={<Go className="more" href="/admin/analytics/audience">Full report</Go>}>
         <ul className="peaks">{when.slice(1).map(item => <li key={item.platform} data-platform={item.platform}><span className="key">{PLATFORMS[item.platform as PlatformKey]}</span>
           {item.profile.peak ? <strong>{span(item.profile.peak.from, item.profile.peak.to)}</strong> : <strong className="none">Measuring</strong>}
           <small>{item.profile.peak ? `${Math.round(item.profile.peak.share * 100)}% of a day’s views, from ${item.profile.days} full ${item.profile.days === 1 ? 'day' : 'days'}` : 'Needs one full day of hourly readings'}</small></li>)}</ul></Panel>
-      {analysis && <Panel title="Do these first" className="span-4" side={<a className="more" href="/admin/analytics/advice">All advice</a>}>
+      {analysis && <Panel title="Do these first" className="span-4" side={<Go className="more" href="/admin/analytics/advice">All advice</Go>}>
         <ol className="advice single">{analysis.recommendations.slice(0, 3).map(item => <li key={item.priority}><h3>{item.title}</h3><p>{item.action}</p><Evidence level={item.evidence} /></li>)}</ol></Panel>}
     </div>
   </Shell>;

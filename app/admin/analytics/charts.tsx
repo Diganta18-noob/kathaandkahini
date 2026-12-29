@@ -1,5 +1,6 @@
 'use client';
 
+import { Go } from '../go';
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { count, day } from '../youtube/format';
 import { KEYS, PLATFORMS, rate, scale, type PlatformKey } from './format';
@@ -119,7 +120,7 @@ export function Scatter({ points }: { points: Point[] }) {
   const { top, ticks } = scale(Math.max(...points.map(point => point.engagement * 100)));
   const y = (value: number) => (1 - value / top) * 100;
   return <div className="chart scatter"><div className="plot-area" onPointerLeave={() => setPicked(undefined)}><Levels ticks={ticks} y={y} text={n => `${n}%`} />
-    {points.map(point => <a key={point.platform + point.id} tabIndex={-1} href={`/admin/analytics/${point.platform}/${point.id}`} aria-label={point.name} data-platform={point.platform}
+    {points.map(point => <Go key={point.platform + point.id} tabIndex={-1} href={`/admin/analytics/${point.platform}/${point.id}`} aria-label={point.name} data-platform={point.platform}
       onPointerEnter={() => setPicked(point)} style={{ left: `${x(point.views)}%`, top: `${y(point.engagement * 100)}%` }} />)}
     {picked && <Tip x={x(picked.views)} title={picked.name}><TipRow platform={picked.platform} value={`${count(picked.views)} views`} /><span><em>Engagement rate</em>{rate(picked.engagement)}</span></Tip>}
   </div><div className="axis axis-points" aria-hidden="true">{[100, 1000, 10_000, 100_000].filter(n => x(n) <= 100).map(n => <b key={n} style={{ left: `${x(n)}%` }}>{short(n)}</b>)}</div></div>;

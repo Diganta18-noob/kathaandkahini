@@ -1,3 +1,4 @@
+import { Go } from '../../go';
 import { notFound } from 'next/navigation';
 import { StackedBars } from '../../analytics/charts';
 import { calendar } from '../../analytics/insights';
@@ -38,7 +39,7 @@ export default async function VideoAnalysis({ params }: { params: Promise<{ id: 
     ['Views in first 3 days', count(video.first_days)], ['Likes', count(video.live.likes)], ['Comments', count(video.live.comments)], ['Shares', count(video.shares)], ['Playlist adds', count(video.playlists)], ['Subscribers lost', count(video.lost)]];
 
   return <Shell page={PAGE}>
-    <div className="dash-head video-head" data-platform="youtube"><Thumb src={[`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`]} large /><div><a className="back" href={PAGE}>YouTube deep dive</a>
+    <div className="dash-head video-head" data-platform="youtube"><Thumb src={[`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`]} large /><div><Go className="back" href={PAGE}>YouTube deep dive</Go>
       <h1>{video.label}</h1>{video.title !== video.label && <p className="verdict">{video.title}</p>}</div>
       <p className="fresh"><a href={`https://www.youtube.com/watch?v=${video.id}`}>Watch on YouTube</a><small>Published {moment(video.published)} IST, {Math.round(video.duration)} seconds</small>
         <small>{video.deep_day ? `Watch figures up to ${day(video.deep_day)}` : 'Watch figures have not arrived yet'}</small></p></div>
@@ -76,8 +77,8 @@ export default async function VideoAnalysis({ params }: { params: Promise<{ id: 
     </div>
 
     <nav className="pager" aria-label="Other videos">
-      {older ? <a className="act" href={`${PAGE}/${older.id}`}>Older: {older.label}</a> : <span />}
-      {newer && <a className="act" href={`${PAGE}/${newer.id}`}>Newer: {newer.label}</a>}
+      {older ? <Go className="act" href={`${PAGE}/${older.id}`}>Older: {older.label}</Go> : <span />}
+      {newer && <Go className="act" href={`${PAGE}/${newer.id}`}>Newer: {newer.label}</Go>}
     </nav>
   </Shell>;
 }

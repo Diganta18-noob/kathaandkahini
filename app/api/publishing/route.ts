@@ -1,3 +1,4 @@
+import { keep } from '@/lib/fresh-report';
 import { env } from '@/lib/runtime';
 import { getChatGPTUser } from '../../chatgpt-auth';
 
@@ -18,12 +19,17 @@ async function database() {
   return env.DB;
 }
 
+type Row = { slot: string; status: string };
+const statuses = keep('publishing_status', async () => {
+  const read = () => env.DB!.prepare('SELECT slot, status FROM publishing_status').all<Row>();
+  const { results } = await read().catch(async () => { await database(); return read(); }); // The table is made on first use.
+  return Object.fromEntries(results.map(row => [row.slot, row.status]));
+});
+
 export async function GET() {
   if (!(await authorized())) return new Response(null, { status: 403, headers });
   try {
-    const db = await database();
-    const { results } = await db.prepare('SELECT slot, status FROM publishing_status').all<{slot: string; status: string}>();
-    return Response.json(Object.fromEntries(results.map(row => [row.slot, row.status])), { headers });
+    return Response.json(await statuses.get(), { headers });
   } catch {
     return new Response(null, { status: 503, headers });
   }
@@ -46,6 +52,7 @@ export async function PUT(request: Request) {
     await db.prepare(`INSERT INTO publishing_status (slot,status,updated_at) VALUES (?,?,?)
       ON CONFLICT(slot) DO UPDATE SET status=excluded.status, updated_at=excluded.updated_at`)
       .bind(data.key, data.status, Date.now()).run();
+    await statuses.renew();
     return new Response(null, { status: 204, headers });
   } catch {
     return new Response(null, { status: 503, headers });

@@ -1,3 +1,4 @@
+import { Go } from '../../../go';
 import { notFound } from 'next/navigation';
 import { change, count, moment, percent } from '../../../youtube/format';
 import { PLATFORMS, episodeName, nameOf, rate, times } from '../../format';
@@ -27,7 +28,7 @@ export default async function PostPage({ params }: { params: Promise<{ platform:
   ];
 
   return <Shell page="/videos">
-    <div className="dash-head video-head" data-platform={row.platform}><Thumb src={pictures(report.videos)(row)} large /><div><a className="back" href="/admin/analytics/videos">Every video</a>
+    <div className="dash-head video-head" data-platform={row.platform}><Thumb src={pictures(report.videos)(row)} large /><div><Go className="back" href="/admin/analytics/videos">Every video</Go>
       <h1>{nameOf(row)}</h1>{episodeName(row) && <p className="verdict">{row.title}</p>}</div>
       <p className="fresh"><a href={row.url}>Open on {place}</a><small>Published {moment(row.published * 1000)} IST{row.duration ? `, ${Math.round(row.duration)} seconds` : ''}</small></p></div>
     <div className="tallies four">
@@ -39,9 +40,9 @@ export default async function PostPage({ params }: { params: Promise<{ platform:
     <div className="grid">
       <Panel title="Views over time" className="span-8"><LineChart label="Views by day" legend={false} series={[{ platform: row.platform, points: row.trail }]} /></Panel>
       <Panel title="Same episode elsewhere" className="span-4">{twins.length ? <ol className="ranked">{twins.map(item => <li key={item.platform + item.id} data-platform={item.platform}>
-        <a href={`/admin/analytics/${item.platform}/${item.id}`}><span className="key">{PLATFORMS[item.platform]}</span><small>{rate(item.like_rate)} liked</small></a><b>{count(item.views)}</b></li>)}</ol>
+        <Go href={`/admin/analytics/${item.platform}/${item.id}`}><span className="key">{PLATFORMS[item.platform]}</span><small>{rate(item.like_rate)} liked</small></Go><b>{count(item.views)}</b></li>)}</ol>
         : <p className="blank">No other upload was matched. Matching needs the series and episode number in the caption.</p>}
-        {row.platform === 'youtube' && <p className="foot"><a href={`/admin/youtube/${row.id}`}>See where YouTube viewers leave</a></p>}</Panel>
+        {row.platform === 'youtube' && <p className="foot"><Go href={`/admin/youtube/${row.id}`}>See where YouTube viewers leave</Go></p>}</Panel>
       <Panel title="All figures" className="span-12"><dl className="facts-grid">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
         <p className="foot">A dash means {place} does not give this figure, or has not released it yet.</p></Panel>
     </div>

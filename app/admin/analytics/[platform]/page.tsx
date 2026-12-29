@@ -1,3 +1,4 @@
+import { Go } from '../../go';
 import { notFound } from 'next/navigation';
 import { change, count, day, moment } from '../../youtube/format';
 import { timings } from '../audience';
@@ -50,7 +51,7 @@ export default async function PlatformPage({ params }: { params: Promise<{ platf
     <TimingCharts timings={timings(report).filter(part => part.platform === platform)} />
     <h2 className="part">What works on {name}</h2>
     <div className="grid">
-      <Panel title="Most viewed" className="span-6" side={<a className="more" href={`/admin/analytics/videos?platform=${platform}&sort=views`}>See all</a>}><Ranked rows={best} field="views" picture={picture} /></Panel>
+      <Panel title="Most viewed" className="span-6" side={<Go className="more" href={`/admin/analytics/videos?platform=${platform}&sort=views`}>See all</Go>}><Ranked rows={best} field="views" picture={picture} /></Panel>
       <Panel title="Gaining now" note="Views in the last 24 hours" className="span-6">{movers.length ? <Ranked rows={movers} field="gain24" picture={picture} /> : <p className="blank">This list needs a day of {name} readings.</p>}</Panel>
       <Panel title="Typical views by week" note="Middle video of each publishing week" className="span-6"><LineChart label={`${name} typical views by week`} prefix="Week of " legend={false} series={[{ platform, points: report.weeks[platform] ?? [] }]} /></Panel>
       <Panel title="How far videos travel" note="Number of videos in each range of views" className="span-6"><StackedBars columns={spread(videos)} shown={[platform]} label={`${name} videos by views`} unit="videos" /></Panel>

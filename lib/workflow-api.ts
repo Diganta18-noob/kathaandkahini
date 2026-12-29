@@ -17,14 +17,18 @@ export function signed(body: string, signature: string, publicKey: string) {
   return verify(null, Buffer.from(body), key, Buffer.from(signature, 'base64'));
 }
 
+type WorkflowRow = { episode: string; updated_at: number };
+/** Throws before Oracle's first update, because there is no table yet. */
+export const readWorkflow = async (db: Database) =>
+  (await db.prepare('SELECT episode, updated_at FROM workflow_status').all<WorkflowRow>()).results[0] ?? null;
+
 /** Oracle signs each update with a private key that never leaves it. `publicKey` can only check signatures, so it is safe in public code. */
-export function workflowApi(database: () => Database | undefined, publicKey: string, now = Date.now) {
+export function workflowApi(database: () => Database | undefined, publicKey: string, now = Date.now, latest = () => readWorkflow(database()!)) {
   return {
     async GET() {
       try {
         // Before Oracle's first update there is no table yet, which reads as unavailable.
-        const { results: [row] } = await database()!.prepare('SELECT episode, updated_at FROM workflow_status')
-          .all<{ episode: string; updated_at: number }>();
+        const row = await latest();
         return Response.json({ episode: row ? JSON.parse(row.episode) : null, updated: row?.updated_at ?? null, now: now() },
           // Every visitor shares one answer for three seconds, so a busy page does not reach the database.
           { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=3' } });

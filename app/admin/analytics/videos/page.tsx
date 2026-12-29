@@ -1,3 +1,4 @@
+import { Go } from '../../go';
 import { change, count, day, percent } from '../../youtube/format';
 import { KEYS, PLATFORMS, SORTS, episodeName, nameOf, pick, rate, type SortKey } from '../format';
 import { publishedDay } from '../insights';
@@ -26,12 +27,12 @@ export default async function Videos({ searchParams }: { searchParams: Promise<Q
   return <Shell page="/videos">
     <Head title="Every video" report={report}>Each upload on each platform. Open one to see its history and all its figures.</Head>
     <Panel title={`${count(rows.length)} ${rows.length === 1 ? 'video' : 'videos'}`} note="Choose a column to sort by it" side={<div className="filters">
-      <nav className="segments" aria-label="Platform">{[undefined, ...KEYS].map(key => <a key={key ?? 'all'} href={link({ platform: key })} aria-current={key === platform ? 'page' : undefined}>{key ? PLATFORMS[key] : 'All'}</a>)}</nav>
-      <nav className="segments" aria-label="Series">{SERIES.map(([key, name]) => <a key={name} href={link({ series: key })} aria-current={key === series ? 'page' : undefined}>{name}</a>)}</nav></div>}>
+      <nav className="segments" aria-label="Platform">{[undefined, ...KEYS].map(key => <Go key={key ?? 'all'} href={link({ platform: key })} aria-current={key === platform ? 'page' : undefined}>{key ? PLATFORMS[key] : 'All'}</Go>)}</nav>
+      <nav className="segments" aria-label="Series">{SERIES.map(([key, name]) => <Go key={name} href={link({ series: key })} aria-current={key === series ? 'page' : undefined}>{name}</Go>)}</nav></div>}>
       <div className="scroll tall" tabIndex={0} role="region" aria-label="Every video"><table className="posts">
-        <thead><tr><th scope="col">Video</th>{(['views', 'newest', 'gain24', 'like_rate', 'engagement_rate', 'avg_seconds'] as const).map(key => <th key={key} scope="col" aria-sort={sort === key ? 'descending' : undefined}><a href={link({ sort: key === 'newest' ? undefined : key })}>{SORTS[key][0]}</a></th>)}</tr></thead>
+        <thead><tr><th scope="col">Video</th>{(['views', 'newest', 'gain24', 'like_rate', 'engagement_rate', 'avg_seconds'] as const).map(key => <th key={key} scope="col" aria-sort={sort === key ? 'descending' : undefined}><Go href={link({ sort: key === 'newest' ? undefined : key })}>{SORTS[key][0]}</Go></th>)}</tr></thead>
         <tbody>{rows.map(row => <tr key={row.platform + row.id} data-platform={row.platform}>
-          <th scope="row"><Thumb src={picture(row)} /><a href={`/admin/analytics/${row.platform}/${row.id}`}><span className="key">{nameOf(row)}</span><small>{PLATFORMS[row.platform]}{episodeName(row) && ` · ${row.title}`}</small></a></th>
+          <th scope="row"><Thumb src={picture(row)} /><Go href={`/admin/analytics/${row.platform}/${row.id}`}><span className="key">{nameOf(row)}</span><small>{PLATFORMS[row.platform]}{episodeName(row) && ` · ${row.title}`}</small></Go></th>
           <td className="meter">{count(row.views)}<i style={{ inlineSize: `${Math.sqrt((row.views ?? 0) / most) * 100}%` }} /></td><td>{day(publishedDay(row.published))}</td><td>{change(row.gain24)}</td><td>{rate(row.like_rate)}</td><td>{rate(row.engagement_rate)}</td>
           <td>{row.avg_seconds == null ? '–' : `${row.avg_seconds.toFixed(1)}s`}{row.avg_percent != null && <small>{percent(row.avg_percent)}</small>}</td>
         </tr>)}</tbody></table></div>

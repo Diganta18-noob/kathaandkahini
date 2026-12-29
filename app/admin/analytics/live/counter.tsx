@@ -1,5 +1,6 @@
 'use client';
 
+import { Go } from '../../go';
 import { useEffect, useRef, useState } from 'react';
 import { change, count } from '../../youtube/format';
 import { StackedBars } from '../charts';
@@ -56,7 +57,7 @@ export function LiveCounter({ first, started, shorts, covers }: { first: LiveVie
       clearTimeout(timer);
       timer = setTimeout(load, POLL);
     }
-    timer = setTimeout(load, POLL);
+    load(); // The page may have been prepared a few minutes ago, so it asks for the newest reading at once.
     document.addEventListener('visibilitychange', load);
     return () => { stopped = true; clearTimeout(timer); document.removeEventListener('visibilitychange', load); };
   }, []);
@@ -70,7 +71,7 @@ export function LiveCounter({ first, started, shorts, covers }: { first: LiveVie
   return <>
     <div className="dash-head"><div><h1>Live views</h1><p className="verdict">Real counts from all three platforms, read all day and night. The page updates by itself.</p></div>
       <p className="fresh"><span className="live-state" data-live={live}>{live ? 'Live' : late || problem ? 'Paused' : 'Partly delayed'}</span><small>Last reading {ago(data.at, now)}</small></p></div>
-    {problem === 'signin' && <p className="alert" role="status">Your sign-in has ended. <a href="/admin/sign-in?returnTo=/admin/analytics/live">Sign in again</a> to continue.</p>}
+    {problem === 'signin' && <p className="alert" role="status">Your sign-in has ended. <Go href="/admin/sign-in?returnTo=/admin/analytics/live">Sign in again</Go> to continue.</p>}
     {problem === 'offline' && <p className="alert" role="status">This page cannot reach the website right now. It keeps trying, and the figures below are from {clockTime(data.at)}.</p>}
     {late && !problem && <p className="alert" role="status">The live counter has not reported since {clockTime(data.at)}. The figures below are from then.</p>}
 

@@ -1,3 +1,5 @@
+import { Go } from './go';
+import { keep } from '@/lib/fresh-report';
 import { env, usesVercelAuth } from '@/lib/runtime';
 import { notFound } from 'next/navigation';
 import { getChatGPTUser, requireChatGPTUser } from '../chatgpt-auth';
@@ -15,6 +17,18 @@ const ranges = [7, 30, 90];
 type EpisodeRow = { episode: string; starts: number; finishes: number; totalProgress: number };
 type DayRow = { day: string; starts: number };
 
+/** Kept for a minute. A copy older than ten minutes is not shown. */
+const plays = (days: number, cutoff: number) => keep(`plays:${days}:${cutoff}`, async () => {
+  if (!env.DB) throw new Error('Missing analytics database');
+  const [episodeStats, dailyStats] = await env.DB.batch<EpisodeRow | DayRow>([
+    env.DB.prepare(`SELECT episode, COUNT(*) starts, SUM(progress=100) finishes,
+      SUM(progress) totalProgress FROM watches WHERE started_at>=? GROUP BY episode`).bind(cutoff),
+    env.DB.prepare(`SELECT date(started_at/1000,'unixepoch') day, COUNT(*) starts
+      FROM watches WHERE started_at>=? GROUP BY day`).bind(cutoff),
+  ]);
+  return { grouped: episodeStats.results as EpisodeRow[], daily: dailyStats.results as DayRow[] };
+}, { fresh: 60, limit: 600 }).get();
+
 export default async function Admin({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   const user = usesVercelAuth ? await requireChatGPTUser('/admin') : await getChatGPTUser();
   if (!user || !env.ADMIN_EMAIL || user.email.toLowerCase() !== env.ADMIN_EMAIL.toLowerCase()) notFound();
@@ -27,15 +41,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   let daily: DayRow[] = [];
   let unavailable = false;
   try {
-    if (!env.DB) throw new Error('Missing analytics database');
-    const [episodeStats, dailyStats] = await env.DB.batch<EpisodeRow | DayRow>([
-      env.DB.prepare(`SELECT episode, COUNT(*) starts, SUM(progress=100) finishes,
-        SUM(progress) totalProgress FROM watches WHERE started_at>=? GROUP BY episode`).bind(cutoff),
-      env.DB.prepare(`SELECT date(started_at/1000,'unixepoch') day, COUNT(*) starts
-        FROM watches WHERE started_at>=? GROUP BY day`).bind(cutoff),
-    ]);
-    grouped = episodeStats.results as EpisodeRow[];
-    daily = dailyStats.results as DayRow[];
+    ({ grouped, daily } = await plays(days, cutoff));
   } catch {
     unavailable = true;
   }
@@ -61,8 +67,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   ].join('\n');
 
   return <Shell page="/admin">
-    <div className="dash-head"><div><h1>Website plays</h1><p className="verdict">Plays of the films hosted on this website. YouTube plays are in the <a className="more" href="/admin/youtube">YouTube deep dive</a>.</p></div>
-      <nav className="segments" aria-label="Date range">{ranges.map(range => <a key={range} href={`/admin?days=${range}`} aria-current={range === days ? 'page' : undefined}>{range} days</a>)}</nav></div>
+    <div className="dash-head"><div><h1>Website plays</h1><p className="verdict">Plays of the films hosted on this website. YouTube plays are in the <Go className="more" href="/admin/youtube">YouTube deep dive</Go>.</p></div>
+      <nav className="segments" aria-label="Date range">{ranges.map(range => <Go key={range} href={`/admin?days=${range}`} aria-current={range === days ? 'page' : undefined}>{range} days</Go>)}</nav></div>
     {unavailable ? <p className="alert" role="status">Website plays are temporarily unavailable. Reload to try again.</p> : <>
       <div className="tallies four">{tallies.map(([name, value, note]) => <div key={name} className="tally"><h2>{name}</h2><strong>{value}</strong><p>{note}</p></div>)}</div>
       <Panel title="Plays by day" note={`${dayName(chart[0].date)} to ${dayName(chart.at(-1)!.date)}, UTC days`}>
