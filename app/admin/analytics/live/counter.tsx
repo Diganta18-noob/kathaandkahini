@@ -10,7 +10,7 @@ import { Legend, Panel } from '../shell';
 import { STOPPED, ago, clockTime, columnsOf, together, type LiveViews, type Rising } from './live';
 import { LiveMap } from './map';
 
-const POLL = 20_000;
+const POLL = 10_000; // Oracle sends every 30 seconds.
 
 /** Rolls from the last real reading to the new one. It never runs ahead of a reading. */
 function Rolling({ value }: { value: number | null }) {
@@ -59,8 +59,9 @@ export function LiveCounter({ first, started, shorts, covers }: { first: LiveVie
       timer = setTimeout(load, POLL);
     }
     load(); // The page may have been prepared a few minutes ago, so it asks for the newest reading at once.
+    const clock = setInterval(() => { if (!document.hidden) setNow(Math.floor(Date.now() / 1000 + ahead)); }, 1000);
     document.addEventListener('visibilitychange', load);
-    return () => { stopped = true; clearTimeout(timer); document.removeEventListener('visibilitychange', load); };
+    return () => { stopped = true; clearTimeout(timer); clearInterval(clock); document.removeEventListener('visibilitychange', load); };
   }, []);
 
   if (!data) return <><h1>Live views</h1><p className="alert" role="status">The first live reading has not arrived yet. This page fills in by itself.</p></>;

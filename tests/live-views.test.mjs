@@ -54,7 +54,7 @@ test('totals name what is missing and never count it as zero', () => {
 
 test('times read in India time', () => {
   assert.equal(clockTime(Date.UTC(2026, 11, 26, 18, 30) / 1000), '12:00 am');
-  assert.deepEqual([ago(100, 130), ago(0, 150), ago(0, 7300)], ['less than a minute ago', '2 min ago', '2 hr ago']);
+  assert.deepEqual([ago(100, 130), ago(0, 150), ago(0, 7300)], ['30 sec ago', '2 min ago', '2 hr ago']);
   assert.equal(studioPath('/admin/analytics/live'), '/admin/analytics/live');
 });
 

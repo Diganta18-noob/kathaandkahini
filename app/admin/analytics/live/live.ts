@@ -6,7 +6,7 @@ export type LivePlatform = { platform: PlatformKey; ok: boolean; read_at: Num; v
 export type Rising = { platform: PlatformKey; id: string; title: string; series: string | null; episode: Num; url: string; views: number; hour: number };
 export type LiveViews = { kind: string; at: number; sent: number; platforms: LivePlatform[]; buckets: [start: number, ...gains: Num[]][]; rising: Rising[] };
 
-export const STOPPED = 5 * 60; // Oracle sends every minute.
+export const STOPPED = 5 * 60; // Oracle sends every 30 seconds.
 
 /** The sum of what is known, and which platforms are missing from it. */
 export function together(platforms: LivePlatform[], field: 'views' | 'five' | 'hour' | 'today') {
@@ -26,7 +26,7 @@ export const clockTime = (seconds: number) =>
 
 export function ago(seconds: number, now: number) {
   const passed = Math.max(0, now - seconds);
-  return passed < 60 ? 'less than a minute ago' : passed < 7200 ? `${Math.floor(passed / 60)} min ago` : `${Math.floor(passed / 3600)} hr ago`;
+  return passed < 60 ? `${passed} sec ago` : passed < 7200 ? `${Math.floor(passed / 60)} min ago` : `${Math.floor(passed / 3600)} hr ago`;
 }
 
 export const columnsOf = (buckets: LiveViews['buckets']): Column[] =>
